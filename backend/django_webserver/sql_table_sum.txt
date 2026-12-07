@@ -1,0 +1,58 @@
+下面是一个数据库中所有表格的内容总结概述以下是funding_rounds_dr1表格的内容总结
+如果用户问融资相关的信息那么这个表格是最佳选择
+
+这张表存储了融资数据，包括融资轮次或种类、融资总金额、融资的货币种类、股权交换比例、融资后估值、估值的货币单位、交易日期、交易状态、本轮发行股份数量、每股价格、股价所用货币、融资轮次类型、交易结构、支付方式、关联方式标记、重大资产重组标记、是否为跨境交易、交易地区（国内还是海外）、以及退出方式。
+其中的列名和其解释含义：
+funding_round_type：Financing round/type 融资轮次或种类
+raised_amount：Total raised amount 融资总金额
+raised_amount_currency_code：Currency of raised amount 融资的货币种类
+investment_stage：Equity stake exchanged (custom) 股权交换比例
+post_money_valuation：Post‑money valuation 融资后估值
+post_money_valuation_currency_code：Currency of valuation 估值所用货币
+announced_on：Deal date 交易日期
+transaction_status：Deal status (custom) 交易状态
+shares_outstanding：Shares issued in round 本轮发行股份数
+price_per_share：Price per share 每股价格
+price_per_share_currency_code：Currency of share price 股价所用货币
+funding_round_type：Round type 融资轮次类型
+deal_type：Deal structure (custom) 交易结构
+payment_type：Payment method (custom) 支付方式
+is_related_party：Related‑party flag 关联方标记
+is_major_asset_restructuring：Major asset restructuring flag 重大资产重组标记
+is_cross_border：Cross‑border flag 跨境交易标记
+region：Domestic/overseas classification 国内/海外分类
+exit_type：Exit method (IPO, M&A, etc.) 退出方式（IPO、并购等）
+
+
+以下是funds_dr1表格的内容总结
+如果用户问基金信息这个表格最佳
+funds_dr1表用于存储基金名称、退出方所持基金的信息
+
+以下是investments_dr1表格的内容总结
+
+这个表格存储了投资人投资金额、投资金额币种、获得股权比例、主投/跟投状态（投资地位）。
+
+
+以下是关于investor_dr表格的描述
+如果用户问投资人相关的信息这个表格最佳
+这个表格存储了投资者的基本信息，包括公司名称、投资人简称/别名、法律名称和一些其他关于投资人的信息，主要涉及风险投资领域。
+
+以下是ipos_dr1表格的内容总结
+如果用户问上市的信息，那么这个表格最好，但是注意不是股票，是问公司上市信息
+ipos_dr1 表存储了即将上市的股票信息，包括状态、符号、交易所代码及唯一标识符。
+
+以下是organizaiton_descriptions_dr1表格的内容总结
+只有用户问公司的详细业务描述需要用到这个表格
+该表格用于存储组织的详细信息，包括其成立时间、所属机构、研发中心领域及技术应用等关键数据。
+
+以下是organizations_dr1表格的内容总结
+用户问公司的信息，包括经营范围，电话，邮件，地址等这个表格最优选
+该表存储了公司/组织的相关信息，包括名称、地址、业务范围、联系方式以及其他的与公司本身和组织本身相关的数据。
+
+
+以下是people_dr1表格的内容总结
+只有涉及到用户问公司法人是谁的时候这个表格有用，并且经常需要与其他表格关联，特别是公司表格（organization_dr1)
+这个表people_dr1存储了个人的姓名和一个唯一的标识符。这些人均为公司的法人，但是这个表格除了法人姓名和UUID之外并不包含其他任何内容，需要同时获取其他内容需要与其他表格联合查找
+
+
+这些表格均由每个表格中的UUID相互关联，例如想要查找某个组织的法人时应跨表查orgnizations_dr1和people_dr1

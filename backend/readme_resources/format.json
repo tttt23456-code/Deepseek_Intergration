@@ -1,0 +1,12 @@
+{
+  "answer_type":"sql",
+  "data":[
+    {
+    "table_name": "organizations+people",
+    "cols_type": {"公司名称": "VARCHAR","公司电话": "VARCHAR","...":"..."},
+    "content":[{"公司名称": "xxx","公司电话": "xxx","...":"..."},
+      {"...": "..."}]
+    },
+    {"...":"..."}
+  ]
+}

@@ -1,0 +1,8 @@
+name: deepseekr1_integration
+channels:
+  - defaults
+dependencies:
+  - python=3.10.11
+  - mysqlclient
+  - openpyxl
+prefix: /opt/anaconda3/envs/deepseekr1_integration

@@ -1,0 +1,9 @@
+{
+  "port": 3306,
+  "host": "localhost",
+  "db_provider": "mysql+pymysql",
+  "forbidden_table_names": ["doc_sql_answers","user_memory","file_upload_info","dr1_users","news_stack","user_operations","declear_data"],
+  "db_username": "deep_dev",
+  "db_password": "54448LOGin",
+  "db_name": "deep_rag"
+}

@@ -1,0 +1,15 @@
+{
+    "embedding_config":{
+        "api_key": "sk-4b385917df114afbb00162b6ad5fd486",
+        "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "model_choice": "text-embedding-v4",
+        "dimensions": 1024,
+        "encoding_format": "float"
+    },
+    "local_embedding_service":{
+        "api_key": "EMPTY_API_KEY",
+        "base_url": "http://192.168.1.235:4099/v1/",
+        "model_choice": "./local_models/gte-Qwen2-1.5B-instruct",
+        "encoding_format": "float"
+    }
+}

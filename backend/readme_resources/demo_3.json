@@ -1,0 +1,93 @@
+{
+    "data": [
+        {
+            "content": [
+                {
+                    "name": "Meridian Entertainment Group",
+                    " domain": "meridianconcerts.com",
+                    " homepage_url": "http://meridianconcerts.com",
+                    " category_list": "Consulting,Events",
+                    " short_description": "Meridian Entertainment Group provides with event and entertainment consultation, programming and management services in Michigan."
+                },
+                {
+                    "name": "RushRate",
+                    " domain": "",
+                    " homepage_url": "",
+                    " category_list": "Communities,Internet",
+                    " short_description": "Ranking potential members of a fraternity."
+                },
+                {
+                    "name": "specdox",
+                    " domain": "specdox.com",
+                    " homepage_url": "http://specdox.com",
+                    " category_list": "Information Technology,Robotics,Software",
+                    " short_description": "Specfox is a web specification tool that allows users to upload screens, add notes, and generate PDFs to share with their developers."
+                },
+                {
+                    "name": "Rhode Island Airport Corporation",
+                    " domain": "pvdairport.com",
+                    " homepage_url": "http://www.pvdairport.com",
+                    " category_list": "Travel",
+                    " short_description": "Rhode Island Airport Corporation provides airport services for several airlines."
+                },
+                {
+                    "name": "University of Maiduguri",
+                    " domain": "unimaid.edu.ng",
+                    " homepage_url": "http://www.unimaid.edu.ng",
+                    " category_list": "",
+                    " short_description": "The vision of the University is to be a first class institution committed to imparting knowledge and to extending its frontiers."
+                },
+                {
+                    "name": "WTSP-TV",
+                    " domain": "wtsp.com",
+                    " homepage_url": "http://wtsp.com",
+                    " category_list": "Broadcasting,Digital Media,News,Publishing",
+                    " short_description": "WTSP-TV is a broadcast media company offering news, breaking news, weather, and live streaming services."
+                },
+                {
+                    "name": "AutomationDirect",
+                    " domain": "automationdirect.com",
+                    " homepage_url": "http://www.automationdirect.com/",
+                    " category_list": "Electronics,Hardware,Manufacturing",
+                    " short_description": "AutomationDirect is a distributor of 10,000+ industrial automation products, such as Programmable Logic Controllers (PLCs) & much more."
+                },
+                {
+                    "name": "Fully Functional",
+                    " domain": "fullyfunctional.com.au",
+                    " homepage_url": "https://fullyfunctional.com.au/",
+                    " category_list": "Health Care,Health Diagnostics,Personal Health",
+                    " short_description": "Allied Healthcare and Health resource website"
+                },
+                {
+                    "name": "Fox Electronics",
+                    " domain": "foxonline.com",
+                    " homepage_url": "http://foxonline.com",
+                    " category_list": "Electronics,Manufacturing,Product Design,Wearables",
+                    " short_description": "Fox Electronics manufactures crystal oscillator's design and supply in Lee County, Florida."
+                },
+                {
+                    "name": "Professional Benefit Administrators, Inc.",
+                    " domain": "pbaclaims.com",
+                    " homepage_url": "http://pbaclaims.com",
+                    " category_list": "",
+                    " short_description": "Professional Benefit Administrators is an insurance company offering benefits management services."
+                },
+                {
+                    "name": "Farmacia Online Italia",
+                    " domain": "farmaciasanita.com",
+                    " homepage_url": "http://www.farmaciasanita.com/",
+                    " category_list": "Health Care",
+                    " short_description": "Online pharmacy, widespread across Europe and Italy, which offers range of available medical products that can be purchased easily"
+                }
+            ],
+            "cols_type": {
+                "name": "VARCHAR",
+                " domain": "VARCHAR",
+                " homepage_url": "VARCHAR",
+                " category_list": "VARCHAR",
+                " short_description": "VARCHAR"
+            },
+            "table_name": "organizations"
+        }
+    ]
+}

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>储能项目分析工作台（收益 / 成本 / IRR / 敏感性）</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --cb-blue:#063cff;           /* 品牌蓝（示例） */
+    --cb-blue-600:#1b7c8f;       /* 深一些的蓝（hover/描边） */
+    --cb-blue-050:#e8f6f8;       /* 超浅蓝（背景点缀） */
+    --bg:#f6f7fb;                /* 维持你的背景不变 */
+    --card:#ffffff;
+    --text:#0f172a;
+    --muted:#667085;
+    --border:#e6e7ec;
+    --sep:#e5e7eb;
+    --chip:#e8f6f8;
+    --success:#12b76a;
+    --warning:#f59e0b;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:Roboto,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:#fffcc0; /* 初始以防抖动，马上覆盖为白 + 透明渐变 */
+    background:linear-gradient(180deg,#ffffffee,#ffffffcc 60%,#ffffff00);
+    border-bottom:1px solid var(--border);
+    backdrop-filter:saturate(1.1) blur(6px);
+  }
+  .topbar-inner{
+    max-width:1200px;margin:0 auto;padding:10px 16px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-weight:700;letter-spacing:.2px;
+  }
+  .brand-dot{
+    width:24px;height:24px;border-radius:8px;background:var(--cb-blue);
+    display:inline-block;
+  }
+  .brand-name{font-weight:700}
+
+  .nav{margin-left:auto;display:flex;gap:6px;font-size:14px;align-items:center}
+  .nav a{
+    color:#0b1324;text-decoration:none;padding:8px 12px;border-radius:10px;
+  }
+  .nav a:hover{background:var(--cb-blue-050)}
+  .nav .cta{
+    border:1px solid var(--cb-blue); background:var(--cb-blue); color:#fff; font-weight:600;
+    padding:8px 14px; border-radius:999px;
+  }
+  .nav .cta:hover{border-color:var(--cb-blue-600)}
+
+  /* —— 页面容器 —— */
+  .wrap{max-width:1200px;margin:0 auto;padding:16px 16px 28px}
+
+  h1{font-size:22px;margin:18px 0 10px;font-weight:700;letter-spacing:.2px}
+  h2{font-size:18px;margin:0 0 8px;font-weight:700}
+  h3{font-size:16px;margin:12px 0 8px;font-weight:700}
+
+  /* —— 卡片（更大圆角 + 更轻阴影） —— */
+  .card{
+    background:var(--card);
+    border-radius:18px;
+    padding:16px;margin:14px 0;
+    box-shadow:0 6px 24px rgba(2, 20, 31, .06);
+    border: 10px solid #146aff3d;
+  }
+  
+  /* —— 栅格 —— */
+  .grid{display:grid;grid-template-columns:repeat(6, minmax(120px,1fr));gap:10px;align-items:end}
+  @media (max-width: 1100px){ .grid{grid-template-columns:repeat(2, minmax(140px,1fr));} }
+
+  label{font-size:12px;color:#475569;font-weight:500}
+
+  /* —— 表单控件（圆角胶囊感、描边蓝色聚焦） —— */
+  input, select{
+    width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:12px;font-size:14px;background:#fff;
+    outline: none; transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input:focus, select:focus{
+    border-color:var(--cb-blue);
+    box-shadow:0 0 0 3px rgba(34,146,167,.18);
+  }
+
+  /* —— 按钮 —— */
+  .btn{
+    padding:10px 14px;border:1px solid var(--cb-blue);background:var(--cb-blue);
+    color:#fff;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600;
+    transition:background .5s ease, border-color .15s ease, color .15s ease, transform .02s ease;
+    background: linear-gradient(to left,#8059fa,#063cff)
+  }
+  .btn:active{ transform:translateY(1px) }
+  .btn:hover{  border-color:var(--cb-blue-600); background: linear-gradient(to left,#063cff,#8059fa);}
+
+  .btn.secondary{
+    background:#fff;color:var(--cb-blue);border-color:var(--cb-blue);
+  }
+  .btn.secondary:hover{ background:var(--cb-blue-050) }
+
+  .btn.ghost{
+    background:linear-gradient(to left,#8059fa,#063cff);color:#fff;border-color:var(--border)
+  }
+  .btn.ghost:hover{ background:#f8fafc }
+
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+  .muted{color:var(--muted);font-size:12px}
+  .note{font-size:12px;color:#374151;margin-top:6px}
+
+  .section-sep{height:1px;background:var(--sep);margin:18px 0}
+
+  /* —— 芯片/标签 —— */
+  .chip{
+    display:inline-block;background:var(--chip);
+    border:1px solid #cfecef;color:#0d3f47;
+    padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600
+  }
+
+  /* —— 图表区 —— */
+  .chart{height:430px;margin-top:10px}
+
+  /* —— 页脚 —— */
+  .footer{margin:30px 0 10px;text-align:center;color:#94a3b8;font-size:12px}
+
+  .kbd{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,"Courier New",monospace;
+    background:#f1f5f9;border:1px solid #e2e8f0;border-bottom-width:2px;border-radius:6px;padding:2px 6px;font-size:12px
+  }
+
+  /* —— 表格（更现代的表头与悬停） —— */
+  table{border-collapse:collapse;width:100%;font-size:13px;border:1px solid var(--border);overflow:hidden;border-radius:12px}
+  th, td{border-bottom:1px solid var(--border);padding:10px 10px;text-align:center}
+  th{background:#f9fafb;font-weight:700}
+  tbody tr:hover{background:#fafcff}
+
+  /* —— 不改你的背景图 —— */
+  .bg-image{
+    position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;
+  }
+
+  /* —— 标题行里的操作提示（成功/警告色更清晰） —— */
+  .ok{ color:var(--success); font-weight:700 }
+  .warn{ color:#b45309; font-weight:700 }
+</style>
+</head>
+
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">储能项目分析工作台</span>
+    </div>
+    <div class="nav">
+      <a href="#rev">收益</a>
+      <a href="#capex">成本</a>
+      <a href="#irr">IRR & 敏感性</a>
+      <a href="#actions" class="cta">操作</a>
+    </div>
+  </div>
+</div>
+
+<!-- 背景保持不变 -->
+<img
+  class="bg-image"
+  src="/public/images/bg1x.png"
+  srcset="
+    /public/images/bg1x.png 1x,
+    /public/images/bg2x.png 2x,
+    /public/images/bg3x.png 3x,
+    /public/images/bg4x.png 4x
+  "
+  alt="Background"
+/>
+
+<div class="wrap">
+  <h1>收益 / 成本 / IRR / 敏感性</h1>
+  <div class="muted">本页支持参数即时编辑、图表联动、IRR 计算，以及双因素敏感性热力图与表格。</div>
+
+  <div id="actions" class="card">
+    <div class="toolbar">
+      <button class="btn" onclick="updateAll()">更新全部</button>
+      <button class="btn" onclick="runSensitivity()">生成敏感性</button>
+      <button class="btn" onclick="exportCSV()">导出敏感性CSV</button>
+      <button class="btn" onclick="exportPDF()">导出 PDF 报告</button>
+      <span class="muted">提示：按 <span class="kbd">S</span> 可快速“更新全部”。</span>
+    </div>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <div id="rev" class="card">
+    <h2>一、收益拆解 <span class="chip">独立储能</span></h2>
+    <div class="grid">
+      <div><label>功率（MW）</label><input id="rev_power" type="number" value="100" step="1"></div>
+      <div><label>容量（MWh）</label><input id="rev_energy" type="number" value="200" step="1"></div>
+      <div><label>年运行天数</label><input id="rev_days" type="number" value="300" step="1"></div>
+      <div><label>日有效放电时长（h）</label><input id="rev_hours" type="number" value="2.5" step="0.1"></div>
+      <div><label>往返效率（0-1）</label><input id="rev_eta" type="number" value="0.9" step="0.01" min="0" max="1"></div>
+      <div><label>Capex（元/Wh）</label><input id="rev_capex_wh" type="number" value="1.05" step="0.01"></div>
+
+      <div><label>谷段电价（元/kWh）</label><input id="rev_valley" type="number" value="0.35" step="0.01"></div>
+      <div><label>峰谷价差（元/kWh）</label><input id="rev_spread" type="number" value="0.42" step="0.01"></div>
+      <div><label>辅助服务折算（元/kWh）</label><input id="rev_anc" type="number" value="0.04" step="0.01"></div>
+      <div><label>容量补偿等效（元/kWh）</label><input id="rev_capcomp" type="number" value="0.10" step="0.01"></div>
+      <div><label>OPEX（占Capex，%/年）</label><input id="rev_opex_rate" type="number" value="1.5" step="0.1"></div>
+    </div>
+    <div class="toolbar" style="margin-top:12px;">
+      <button class="btn" onclick="updateRevenue()">更新收益图</button>
+      <span id="rev_summary" class="note"></span>
+    </div>
+    <div id="rev_chart" class="chart"></div>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <div id="capex" class="card">
+    <h2>二、建设成本拆解 <span class="chip">EPC + 在建利息与费用</span></h2>
+    <div class="grid">
+      <div><label>容量（MWh）</label><input id="cx_energy" type="number" value="200" step="1"></div>
+      <div><label>EPC 单价（元/Wh）</label><input id="cx_unit" type="number" value="1.05" step="0.01"></div>
+      <div><label>在建利息 IDC（占EPC，%）</label><input id="cx_idc" type="number" value="2.0" step="0.1"></div>
+      <div><label>融资及其他费用（占EPC，%）</label><input id="cx_fees" type="number" value="0.5" step="0.1"></div>
+    </div>
+    <p class="note">EPC 分项占比（%），请确保合计为 100%。</p>
+    <div class="grid">
+      <div><label>电池系统</label><input id="s_batt" type="number" value="62" step="0.5"></div>
+      <div><label>变流器 PCS</label><input id="s_pcs" type="number" value="10" step="0.5"></div>
+      <div><label>温控与消防</label><input id="s_th" type="number" value="6" step="0.5"></div>
+      <div><label>集装箱与系统集成</label><input id="s_ct" type="number" value="4" step="0.5"></div>
+      <div><label>EMS/BMS/SCADA</label><input id="s_ems" type="number" value="3" step="0.5"></div>
+      <div><label>变压器与开关设备</label><input id="s_tx" type="number" value="6" step="0.5"></div>
+      <div><label>施工与安装</label><input id="s_ci" type="number" value="3" step="0.5"></div>
+      <div><label>设计与项目管理</label><input id="s_epm" type="number" value="2" step="0.5"></div>
+      <div><label>许可与用地</label><input id="s_land" type="number" value="1" step="0.5"></div>
+      <div><label>税费</label><input id="s_tax" type="number" value="1.5" step="0.5"></div>
+      <div><label>预备费</label><input id="s_cont" type="number" value="1.5" step="0.5"></div>
+    </div>
+    <div class="toolbar" style="margin-top:12px;">
+      <button class="btn" onclick="updateCapex()">更新成本图</button>
+      <span id="share_check" class="note"></span>
+    </div>
+    <div id="capex_chart" class="chart"></div>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <div id="irr" class="card">
+    <h2>三、项目 IRR 与双因素敏感性 <span class="chip">可配置</span></h2>
+    <div class="grid">
+      <div><label>项目年限（年）</label><input id="irr_years" type="number" value="20" step="1"></div>
+      <div><label>年退化率（%/年）</label><input id="irr_deg" type="number" value="0.0" step="0.1"></div>
+      <div><label>期末回收（占EPC，%）</label><input id="irr_salvage" type="number" value="0.0" step="0.5"></div>
+      <div><label>贴现率（仅用于NPV显示，%）</label><input id="irr_disc" type="number" value="8.0" step="0.5"></div>
+    </div>
+    <div class="toolbar" style="margin-top:12px;">
+      <button class="btn" onclick="calcIRR()">计算 IRR</button>
+      <span id="irr_out" class="note"></span>
+    </div>
+
+    <div class="section-sep"></div>
+
+    <h3>双因素敏感性设置</h3>
+    <div class="grid">
+      <div>
+        <label>X 轴参数</label>
+        <select id="sx_param">
+          <option value="rev_spread">峰谷价差（元/kWh）</option>
+          <option value="rev_capcomp">容量补偿等效（元/kWh）</option>
+          <option value="rev_anc">辅助服务折算（元/kWh）</option>
+          <option value="rev_hours">日有效放电时长（h）</option>
+          <option value="rev_days">年运行天数</option>
+          <option value="cx_unit">EPC 单价（元/Wh）</option>
+          <option value="rev_opex_rate">OPEX率（%/年）</option>
+        </select>
+      </div>
+      <div><label>X 起始</label><input id="sx_start" type="number" value="0.30" step="0.01"></div>
+      <div><label>X 结束</label><input id="sx_end" type="number" value="0.50" step="0.01"></div>
+      <div><label>X 步长</label><input id="sx_step" type="number" value="0.02" step="0.01"></div>
+
+      <div>
+        <label>Y 轴参数</label>
+        <select id="sy_param">
+          <option value="rev_capcomp">容量补偿等效（元/kWh）</option>
+          <option value="rev_spread">峰谷价差（元/kWh）</option>
+          <option value="rev_anc">辅助服务折算（元/kWh）</option>
+          <option value="rev_hours">日有效放电时长（h）</option>
+          <option value="rev_days">年运行天数</option>
+          <option value="cx_unit">EPC 单价（元/Wh）</option>
+          <option value="rev_opex_rate">OPEX率（%/年）</option>
+        </select>
+      </div>
+      <div><label>Y 起始</label><input id="sy_start" type="number" value="0.05" step="0.01"></div>
+      <div><label>Y 结束</label><input id="sy_end" type="number" value="0.20" step="0.01"></div>
+      <div><label>Y 步长</label><input id="sy_step" type="number" value="0.01" step="0.01"></div>
+    </div>
+    <div class="toolbar" style="margin-top:12px;">
+      <button class="btn" onclick="runSensitivity()">生成敏感性表格与热力图</button>
+      <button class="btn secondary" onclick="exportCSV()">导出 CSV</button>
+    </div>
+    <div id="sens_table" style="margin-top:12px; overflow:auto;"></div>
+    <div id="sens_heatmap" class="chart"></div>
+  </div>
+
+  <div class="footer">© 项目分析工作台 · 当前页可离线保存/共享。按 <span class="kbd">Ctrl/Cmd + S</span> 保存 HTML。</div>
+</div>
+
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<script>
+/* ---------- Utilities ---------- */
+function fmtM(v){ return (v/1e6).toFixed(2)+' 百万元'; }
+function nowStr(){
+  const d=new Date();
+  const p=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/* ---------- Revenue ---------- */
+function updateRevenue(){
+  const power = +document.getElementById('rev_power').value;
+  const energy = +document.getElementById('rev_energy').value;
+  const days = +document.getElementById('rev_days').value;
+  const hours = +document.getElementById('rev_hours').value;
+  const eta = +document.getElementById('rev_eta').value;
+  const capex_wh = +document.getElementById('rev_capex_wh').value;
+  const valley = +document.getElementById('rev_valley').value;
+  const spread = +document.getElementById('rev_spread').value;
+  const anc = +document.getElementById('rev_anc').value;
+  const capcomp = +document.getElementById('rev_capcomp').value;
+  const opexRate = +document.getElementById('rev_opex_rate').value / 100;
+
+  const peak = valley + spread;
+  const Eout = power * hours * days * 1000;  // kWh
+  const Ein  = Eout / Math.max(eta,1e-6);
+  const capex = energy * 1e6 * capex_wh;     // MWh -> Wh
+  const opex = capex * opexRate;
+
+  const gross = Eout * peak;
+  const charge = Ein * valley;
+  const ancR = Eout * anc;
+  const capR = Eout * capcomp;
+
+  const components = [
+    ['卖电收入', gross],
+    ['充电成本', -charge],
+    ['辅助服务收入', ancR],
+    ['容量补偿', capR],
+    ['运维成本（年）', -opex],
+  ];
+  const net = components.reduce((s,c)=>s+c[1], 0);
+
+  const measure = Array(components.length).fill('relative').concat(['total']);
+  const x = components.map(c=>c[0]).concat(['净经营现金流']);
+  const y = components.map(c=>c[1]).concat([net]);
+  const text = y.map(v=>fmtM(v));
+
+  const data = [{
+    type:'waterfall', orientation:'v', measure:measure, x:x, y:y, text:text, textposition:'outside',
+    connector:{line:{width:1}}
+  }];
+  const layout = {
+    title:`收益瀑布图 – 独立储能（${power}MW / ${energy}MWh）`,
+    yaxis:{title:'人民币（CNY）', zeroline:false, gridcolor:'rgba(0,0,0,.08)'},
+    showlegend:false, margin:{l:60,r:20,t:60,b:40},
+    font:{family:'Roboto, sans-serif'}
+  };
+  Plotly.newPlot('rev_chart', data, layout, {displaylogo:false, responsive:true});
+
+  const unitRev = (net + opex)/Math.max(Eout,1e-6);
+  document.getElementById('rev_summary').innerHTML =
+    `峰段电价 = ${(peak).toFixed(2)} 元/kWh · 年放电量 = ${(Eout/1e6).toFixed(2)} GWh · `+
+    `单位毛收入 = ${(unitRev).toFixed(2)} 元/kWh · OPEX = ${fmtM(opex)} · 净现金流 = ${fmtM(net)}`;
+
+  return {Eout, capex, opex, net};
+}
+
+/* ---------- CAPEX ---------- */
+function getShares(){
+  const keys = ['s_batt','s_pcs','s_th','s_ct','s_ems','s_tx','s_ci','s_epm','s_land','s_tax','s_cont'];
+  const names = ['电池系统','PCS','温控与消防','集装箱与系统集成','EMS/BMS/SCADA','变压器与开关设备','施工与安装','设计与项目管理','许可与用地','税费','预备费'];
+  const list = []; let sum = 0;
+  for(let i=0;i<keys.length;i++){
+    const pct = +document.getElementById(keys[i]).value;
+    sum += pct; list.push([names[i], pct]);
+  }
+  return {list, sum};
+}
+function updateCapex(){
+  const energy = +document.getElementById('cx_energy').value;
+  const unit = +document.getElementById('cx_unit').value;
+  const idc = +document.getElementById('cx_idc').value / 100;
+  const fees = +document.getElementById('cx_fees').value / 100;
+
+  const epcTotal = energy * 1e6 * unit;   // MWh -> Wh
+  const s = getShares();
+  const status = document.getElementById('share_check');
+  if (Math.abs(s.sum - 100) > 0.001){
+    status.innerHTML = `<span class="note warn">当前合计 = ${s.sum.toFixed(2)}%（必须等于 100%）。</span>`;
+  } else {
+    status.innerHTML = `<span class="note ok">合计 = 100% ✓</span>`;
+  }
+
+  const bars = []; let epcSubtotal = 0;
+  s.list.forEach(([name, pct])=>{
+    const val = epcTotal * pct / 100;
+    epcSubtotal += val; bars.push([name, val]);
+  });
+
+  const idcAmt = epcSubtotal * idc;
+  const feeAmt = epcSubtotal * fees;
+  const total = epcSubtotal + idcAmt + feeAmt;
+
+  const x = bars.map(b=>b[0]).concat(['EPC 小计','在建利息（IDC）','融资及其他费用','项目总投资']);
+  const y = bars.map(b=>b[1]).concat([epcSubtotal, idcAmt, feeAmt, total]);
+  const measure = Array(bars.length).fill('relative').concat(['total','relative','relative','total']);
+  const text = y.map(v=>fmtM(v));
+
+  const data = [{
+    type:'waterfall', orientation:'v', x:x, y:y, measure:measure, text:text, textposition:'outside',
+    connector:{line:{width:1}}
+  }];
+  const layout = {
+    title:`建设成本瀑布图 – 独立储能（${energy}MWh，EPC ${unit.toFixed(2)} 元/Wh）`,
+    yaxis:{title:'人民币（CNY）', zeroline:false, gridcolor:'rgba(0,0,0,.08)'},
+    showlegend:false, margin:{l:60,r:20,t:60,b:40},
+    font:{family:'Roboto, sans-serif'}
+  };
+  Plotly.newPlot('capex_chart', data, layout, {displaylogo:false, responsive:true});
+
+  return {epcTotal, idcAmt, feeAmt, total};
+}
+
+/* ---------- IRR & Sensitivity ---------- */
+function npv(rate, cashflows){
+  let s = 0; for (let t=0; t<cashflows.length; t++){ s += cashflows[t] / Math.pow(1+rate, t); } return s;
+}
+function irr(cashflows){
+  let low = -0.9, high = 1.0;
+  let f_low = npv(low, cashflows), f_high = npv(high, cashflows), iter=0;
+  while (f_low*f_high > 0 && iter < 50){ high += 0.5; f_high = npv(high, cashflows); iter++; if (high > 5) break; }
+  if (f_low*f_high > 0){ return NaN; }
+  for (let i=0;i<200;i++){
+    const mid = (low+high)/2, f_mid = npv(mid, cashflows);
+    if (Math.abs(f_mid) < 1e-7) return mid;
+    if (f_low * f_mid <= 0){ high = mid; f_high = f_mid; } else { low = mid; f_low = f_mid; }
+  }
+  return (low+high)/2;
+}
+function computeAnnualNet(){
+  const power = +document.getElementById('rev_power').value;
+  const energy = +document.getElementById('rev_energy').value;
+  const days = +document.getElementById('rev_days').value;
+  const hours = +document.getElementById('rev_hours').value;
+  const eta = +document.getElementById('rev_eta').value;
+  const capex_wh = +document.getElementById('rev_capex_wh').value;
+  const valley = +document.getElementById('rev_valley').value;
+  const spread = +document.getElementById('rev_spread').value;
+  const anc = +document.getElementById('rev_anc').value;
+  const capcomp = +document.getElementById('rev_capcomp').value;
+  const opexRate = +document.getElementById('rev_opex_rate').value / 100;
+  const peak = valley + spread;
+  const Eout = power * hours * days * 1000;       // kWh
+  const Ein  = Eout / Math.max(eta,1e-6);
+  const capex = energy * 1e6 * capex_wh;          // MWh -> Wh
+  const opex = capex * opexRate;
+  const gross = Eout * peak, charge = Ein * valley, ancR = Eout * anc, capR = Eout * capcomp;
+  const net = gross - charge + ancR + capR - opex;
+  return {net, Eout, capex};
+}
+function initialInvestment(){
+  const energy = +document.getElementById('cx_energy').value;
+  const unit = +document.getElementById('cx_unit').value;
+  const idc = +document.getElementById('cx_idc').value / 100;
+  const fees = +document.getElementById('cx_fees').value / 100;
+  const epcTotal = energy * 1e6 * unit;
+  const idcAmt = epcTotal * idc, feeAmt = epcTotal * fees, total = epcTotal + idcAmt + feeAmt;
+  return {total, epcTotal, idcAmt, feeAmt};
+}
+function calcIRR(){
+  const years = +document.getElementById('irr_years').value;
+  const deg = +document.getElementById('irr_deg').value / 100;
+  const salvageRate = +document.getElementById('irr_salvage').value / 100;
+  const disc = +document.getElementById('irr_disc').value / 100;
+
+  const {net} = computeAnnualNet();
+  const {total, epcTotal} = initialInvestment();
+
+  const cf = []; cf.push(-total);
+  for (let t=1; t<=years; t++){
+    const factor = Math.pow(1 - deg, t-1);
+    const annualNet = net * factor;
+    cf.push(t===years ? annualNet + epcTotal * salvageRate : annualNet);
+  }
+  const r = irr(cf), npv_val = npv(disc, cf);
+  const irr_txt = isNaN(r) ? "（无法求解，请检查参数）" : (r*100).toFixed(2) + "%";
+  document.getElementById('irr_out').innerHTML =
+    `初始投资 = ${fmtM(total)} · 首年净现金流 = ${fmtM(net)} · 项目 IRR = <b>${irr_txt}</b> · ` +
+    `NPV@${(disc*100).toFixed(1)}% = ${fmtM(npv_val)}`;
+  return {irr:r, cf, baseNet:net};
+}
+
+/* ---------- 敏感性 ---------- */
+function getParamValue(key){
+  switch(key){
+    case 'rev_spread': return +document.getElementById('rev_spread').value;
+    case 'rev_capcomp': return +document.getElementById('rev_capcomp').value;
+    case 'rev_anc': return +document.getElementById('rev_anc').value;
+    case 'rev_hours': return +document.getElementById('rev_hours').value;
+    case 'rev_days': return +document.getElementById('rev_days').value;
+    case 'cx_unit': return +document.getElementById('cx_unit').value;
+    case 'rev_opex_rate': return +document.getElementById('rev_opex_rate').value;
+    default: return null;
+  }
+}
+function setParamValue(key, val){
+  switch(key){
+    case 'rev_spread': document.getElementById('rev_spread').value = val; break;
+    case 'rev_capcomp': document.getElementById('rev_capcomp').value = val; break;
+    case 'rev_anc': document.getElementById('rev_anc').value = val; break;
+    case 'rev_hours': document.getElementById('rev_hours').value = val; break;
+    case 'rev_days': document.getElementById('rev_days').value = val; break;
+    case 'cx_unit': document.getElementById('cx_unit').value = val; break;
+    case 'rev_opex_rate': document.getElementById('rev_opex_rate').value = val; break;
+  }
+}
+function linspace(start, end, step){
+  const arr = []; if (step <= 0) step = (end - start)/10;
+  for (let v = start; v <= end + 1e-12; v += step){ arr.push(+v.toFixed(6)); } return arr;
+}
+function labelOf(key){
+  switch(key){
+    case 'rev_spread': return '峰谷价差（元/kWh）';
+    case 'rev_capcomp': return '容量补偿等效（元/kWh）';
+    case 'rev_anc': return '辅助服务折算（元/kWh）';
+    case 'rev_hours': return '日有效放电时长（h）';
+    case 'rev_days': return '年运行天数';
+    case 'cx_unit': return 'EPC 单价（元/Wh）';
+    case 'rev_opex_rate': return 'OPEX率（%/年）';
+    default: return key;
+  }
+}
+function fmtNum(v, key){ if (key==='rev_days') return Math.round(v); return (+v).toFixed(2); }
+
+function runSensitivity(){
+  const xKey = document.getElementById('sx_param').value;
+  const yKey = document.getElementById('sy_param').value;
+  const xs = linspace(+document.getElementById('sx_start').value, +document.getElementById('sx_end').value, +document.getElementById('sx_step').value);
+  const ys = linspace(+document.getElementById('sy_start').value, +document.getElementById('sy_end').value, +document.getElementById('sy_step').value);
+
+  const baseX = getParamValue(xKey), baseY = getParamValue(yKey);
+  const z = [];
+  for (let j=0; j<ys.length; j++){
+    const row = []; setParamValue(yKey, ys[j]);
+    for (let i=0; i<xs.length; i++){
+      setParamValue(xKey, xs[i]);
+      const res = calcIRR();
+      row.push(isNaN(res.irr) ? null : res.irr*100);
+    }
+    z.push(row);
+  }
+  setParamValue(xKey, baseX); setParamValue(yKey, baseY); calcIRR();
+
+  // 表格
+  let html = '<table><thead><tr><th>'+labelOf(yKey)+' \\ '+labelOf(xKey)+'</th>';
+  xs.forEach(v=> html += '<th>'+fmtNum(v, xKey)+'</th>');
+  html += '</tr></thead><tbody>';
+  for (let j=0; j<ys.length; j++){
+    html += '<tr><th>'+fmtNum(ys[j], yKey)+'</th>';
+    for (let i=0; i<xs.length; i++){
+      const val = z[j][i]; html += '<td>'+(val==null?'—':val.toFixed(1)+'%')+'</td>';
+    }
+    html += '</tr>';
+  }
+  html += '</tbody></table>';
+  document.getElementById('sens_table').innerHTML = html;
+
+  // 热力图
+  const data = [{
+    type:'heatmap', z: z, x: xs.map(v=>fmtNum(v, xKey)), y: ys.map(v=>fmtNum(v, yKey)),
+    hoverongaps: false, colorbar:{title:'IRR (%)'}
+  }];
+  const layout = { title:'项目 IRR 双因素敏感性（热力图）', xaxis:{title:labelOf(xKey)}, yaxis:{title:labelOf(yKey)},
+    margin:{l:60,r:20,t:50,b:50}, font:{family:'Roboto, sans-serif'} };
+  Plotly.newPlot('sens_heatmap', data, layout, {displaylogo:false, responsive:true});
+
+  window._sens = {xs, ys, z, xKey, yKey};
+}
+function exportCSV(){
+  const S = window._sens; if (!S){ alert('请先生成敏感性表格'); return; }
+  let csv = labelOf(S.yKey) + " \\ " + labelOf(S.xKey) + "," + S.xs.join(",") + "\n";
+  for (let j=0; j<S.ys.length; j++){
+    const row = [S.ys[j]].concat(S.z[j].map(v=> v==null? "" : v.toFixed(2)));
+    csv += row.join(",") + "\n";
+  }
+  const blob = new Blob([csv], {type: "text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = "irr_sensitivity.csv"; a.click(); URL.revokeObjectURL(url);
+}
+
+/* ---------- Export PDF ---------- */
+async function exportPDF(){
+  const revImg = await Plotly.toImage('rev_chart', {format:'png', width:1200, height:700});
+  const capexImg = await Plotly.toImage('capex_chart', {format:'png', width:1200, height:700});
+  let sensImg = null;
+  const sensEl = document.getElementById('sens_heatmap');
+  if (sensEl && sensEl.data){ sensImg = await Plotly.toImage('sens_heatmap', {format:'png', width:1200, height:700}); }
+
+  const params = [
+    ['功率（MW）', document.getElementById('rev_power').value],
+    ['容量（MWh）', document.getElementById('rev_energy').value],
+    ['年运行天数', document.getElementById('rev_days').value],
+    ['日有效放电时长（h）', document.getElementById('rev_hours').value],
+    ['往返效率', document.getElementById('rev_eta').value],
+    ['Capex（元/Wh）', document.getElementById('rev_capex_wh').value],
+    ['谷段电价（元/kWh）', document.getElementById('rev_valley').value],
+    ['峰谷价差（元/kWh）', document.getElementById('rev_spread').value],
+    ['辅助服务折算（元/kWh）', document.getElementById('rev_anc').value],
+    ['容量补偿等效（元/kWh）', document.getElementById('rev_capcomp').value],
+    ['OPEX（%/年）', document.getElementById('rev_opex_rate').value],
+    ['EPC 单价（元/Wh）', document.getElementById('cx_unit').value],
+    ['IDC（%）', document.getElementById('cx_idc').value],
+    ['费用（%）', document.getElementById('cx_fees').value],
+    ['项目年限（年）', document.getElementById('irr_years').value],
+    ['年退化率（%/年）', document.getElementById('irr_deg').value],
+    ['期末回收（% of EPC）', document.getElementById('irr_salvage').value],
+    ['贴现率（%）', document.getElementById('irr_disc').value],
+  ];
+  const irrText = document.getElementById('irr_out').innerText || '';
+
+  const w = window.open("", "printable");
+  w.document.write(`
+    <html><head><meta charset="utf-8">
+    <title>储能项目分析报告</title>
+    <style>
+      body{font-family:Roboto,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#0f172a;margin:20px;}
+      h1{font-size:20px;margin:0 0 6px}
+      h2{font-size:16px;margin:18px 0 8px}
+      .muted{color:#64748b;font-size:12px}
+      table{border-collapse:collapse;width:100%;font-size:12px;margin-top:6px}
+      th,td{border:1px solid #e5e7eb;padding:6px 8px;text-align:left}
+      th{background:#f8fafc}
+      .img{border:1px solid #e5e7eb;border-radius:8px;padding:6px;margin-top:8px}
+      @media print{ .pagebreak{page-break-before:always} }
+    </style></head><body>
+      <h1>储能项目分析报告</h1>
+      <div class="muted">生成时间：${nowStr()}</div>
+
+      <h2>参数概览</h2>
+      <table><tbody>
+        ${params.map(p=> `<tr><th>${p[0]}</th><td>${p[1]}</td></tr>`).join('')}
+      </tbody></table>
+
+      <h2>IRR 与 NPV 摘要</h2>
+      <div>${irrText}</div>
+
+      <div class="pagebreak"></div>
+      <h2>收益拆解</h2>
+      <img class="img" src="${revImg}" width="100%"/>
+
+      <div class="pagebreak"></div>
+      <h2>建设成本拆解</h2>
+      <img class="img" src="${capexImg}" width="100%"/>
+      
+      ${sensImg ? `<div class="pagebreak"></div><h2>IRR 双因素敏感性（热力图）</h2><img class="img" src="${sensImg}" width="100%"/>` : ''}
+    </body></html>
+  `);
+  w.document.close();
+  w.focus();
+  w.print();
+}
+
+/* ---------- Helpers ---------- */
+function updateAll(){ updateRevenue(); updateCapex(); calcIRR(); }
+document.addEventListener('keydown', (e)=>{ if ((e.key==='s' || e.key==='S')){ e.preventDefault(); updateAll(); } });
+
+/* ---------- Init ---------- */
+updateAll();
+</script>
+</body>
+</html>

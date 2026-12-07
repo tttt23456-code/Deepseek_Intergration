@@ -1,0 +1,16 @@
+{% autoescape off %}
+
+ 欢迎使用智能助手
+ 
+ 您好 {{ legal_name }}!!
+ 请查看以下用户注册信息：
+ 姓名：{{legal_name}}
+ 联系电话：{{phone_number}}
+ 邮箱：{{email}}
+ 如要审批通过请点击下方链接：
+ https://{{ domain }}/emailverification/uid={{ uid }}&token={{ token }} 
+
+ 谢谢！
+
+ {% endautoescape %}
+

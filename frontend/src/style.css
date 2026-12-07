@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply font-sans text-neutral-800 bg-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-medium transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply btn bg-[#257c1d] text-white hover:bg-[#1c5a16] shadow-sm hover:shadow-md;
+  }
+
+  .btn-secondary {
+    @apply btn bg-[#222827] text-white hover:bg-[#1a1e1d] shadow-sm hover:shadow-md;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-[#257c1d] text-[#257c1d] hover:bg-[#257c1d] hover:text-white shadow-sm hover:shadow-md;
+  }
+
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-200;
+  }
+} 
+
+body {
+  font-family: "Alibaba PuHuiTi", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+
+.search-bar-input {
+  border: 10px solid #146aff3d;
+}
+.search-bar-btn{
+  background:#146aff90;
+}
+
+.color-btn{
+  background: linear-gradient(to left,#8059fa,#063cff);
+  color: #fff;
+}
+
+.active-color-btn{
+  background: linear-gradient(to left,#8059fa,#063cff);
+
+}
+
+.deactive-color-btn{
+  border: 2px solid #063cff;
+}
+
+.golden-btn{
+  background-color: #fad391;
+  border:none;
+}
+
+h1{
+  font-family: "Alibaba PuHuiTi";
+  font-weight: 800;
+  font-size: 40px;
+}
+h2{
+  font-family: "Alibaba PuHuiTi";
+  font-weight: 300;
+  font-size: 40px;
+}

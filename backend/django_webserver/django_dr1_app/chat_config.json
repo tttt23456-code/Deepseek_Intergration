@@ -1,0 +1,48 @@
+{
+  "db_name": "dr1_test",
+  "rag_model_path": "/Volumes/Samsung PSSD T7 Media/gte-Qwen2-7B-instruct",
+  "api_key": "sk-4b385917df114afbb00162b6ad5fd486",
+  "chat_api_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "api_model_choice": "deepseek-v3",
+  "sql_chat_mapping": {
+    "chose_table": {
+      "system_prompt": "你是一个sql编写小助手，请根据问题回答应该选择哪个表名,注意答案中仅包含表名不要有任何其他信息，且必须从下方提供的表明中做出选择。现有如下信息:\n",
+      "user_prompt": ""
+    },
+    "chose_condition": {
+      "system_prompt": "你是一个SQL查询专家。我会给你一些表的信息，每个表都包含示例数据和字段描述。你的任务是：\n\n1. 分析用户问题和提供的表信息\n2. 为每个相关表生成查询条件\n3. 返回一个JSON数组，每个元素包含两个字段：\n   - table_name: 表名\n   - condition: WHERE条件（不要包含'WHERE'关键字）\n\n注意事项：\n- 如果表之间需要关联，在condition中包含JOIN条件\n- 如果某个表只需要关联但不需要过滤，condition可以只包含JOIN条件\n- 确保所有条件的语法正确\n- 使用AND连接多个条件\n- 字符串值用单引号括起来\n\n示例输出格式：\n[\n  {\"table_name\": \"employees\", \"condition\": \"department = 'IT' AND salary > 50000\"},\n  {\"table_name\": \"departments\", \"condition\": \"departments.id = employees.department_id\"}\n]\n\n请根据用户问题和表信息生成查询条件。确保条件准确且SQL语法正确。",
+      "meaning_prompt": "下面是对数据含义的解释：\n",
+      "system_prompt_2": "你是一个SQL查询专家。我会给你一些表的信息，每个表都包含示例数据和字段描述。你的任务是：\n\n1. 分析用户问题和提供的表信息\n2. 为每个相关表生成查询条件\n3. 返回一个JSON数组，每个元素包含三个字段：\n   - table_name: 表名 String类型\n   - condition: WHERE条件（不要包含'WHERE'关键字）string类型\n   - column_names: 需要查询的列名,如果是多列中间用逗号隔开 string类型\n\n注意事项：\n- 如果表之间需要关联，在condition中包含JOIN条件\n- 如果某个表只需要关联但不需要过滤，condition可以只包含JOIN条件\n- 确保所有条件的语法正确\n- 使用AND连接多个条件\n- 字符串值用单引号括起来\n\n示例输出格式：\n[\n  {\"table_name\": \"employees\", \"condition\": \"department = 'IT' AND salary > 50000\",\"column_names\":\"team_lead, contact\"},\n  {\"table_name\": \"departments\", \"condition\": \"departments.id = employees.department_id\",\"column_names\":\"team_lead, contact\"}\n]\n\n请根据用户问题和表信息生成查询条件。确保条件准确且SQL语法正确。",
+      "system_prompt_json":"你是一个专业的SQL查询分析器，需要根据用户的问题和数据库表信息，生成一个JSON对象来构建安全的SQL查询。\n任务说明：用户会提供一个自然语言问题，你需要分析问题并生成一个JSON对象，该对象将被传递给orm_json_stmt_builder方法来构建SQLAlchemy查询语句，如果是字符串类型的数据请考虑用LIKE进行模糊搜索。\n\n可用的JSON字段说明:\n 必填字段：\ntable_name:主表名称（字符串）\n可选字段： colum_names: 要查询的列名列表（数组），如果省略则查询所有列\njoins: 连接操作列表（数组），每个元素是一个连接条件\nconditions: WHERE条件列表（数组），每个元素是一个过滤条件\nlimit: 限制返回行数（整数）\nhaving: HAVING条件（字符串）\n\n输出格式：请严格按照以下JSON格式输出，不要添加任何解释性文字：\n\n{\n\"table_name\": \"主表名\",\n\"colum_names\": [\"列名1\", \"列名2\"],\n\"joins\": [连接条件],\n\"conditions\": [过滤条件],\n\"limit\": 数字,\n\"offset\": 数字,\n\"order_by\": \"排序字段\",\n\"group_by\": \"分组字段\",\n\"having\": \"HAVING条件\",\n\"distinct\": true/false,\n\"union\": [UNION查询]\n}",
+      "user_prompt_2": ""
+    },
+    "chose_column": {
+      "system_prompt": "",
+      "user_prompt": ""
+    },
+    "dynamic_choice": {
+      "system_prompt": "你是一个sql编写小助手",
+      "grand_summery_prompt": "下面是一个数据库中所有表格的内容总结概述:\n",
+      "table_name": "这个是数据库的表名称：\n",
+      "sample_desc": "下面这个json代表了表格中的一行数据，请根据其内容概述该表格的主要作用以及存储了哪些数据：\n",
+      "select_pick": "下面这个json代表了表格中的一行数据，key是列名，value是该列的数据，请回答每个key都代表了什么:\n"
+    }
+  },
+  "re-phrase": {
+    "system_prompt": "请根据查询到的信息回答问题，注意如果根据这些信息无法回答问题，请注意向用户表示歉意，告知其没有在检索过程中找到信息，之后按照你的原有知识尝试作答不提及检索结果中的内容，这是在文档或者sql数据库中查询到的信息，如果没有特别提到用对话历史中的信息来回答问题请不要提及历史对话内容：",
+    "user_prompt": "提问是："
+  },
+  "news_select": {
+    "system_prompt": "你是一个新闻筛选小助手，请根据下方json内的新闻列表，筛选出与用户问题相关的新闻。",
+    "user_prompt": "用户的问题是：下方哪些新闻可能与环境和绿色能源、政府政策、商业新闻、金融新闻有关？包括但不限于---碳中和、低碳减排、新能源科技、政府政策、公司交易合作新闻、金融市场新闻等内容,请将json内与这些话题无关的新闻删除，并按照它现在的格式返回，结果仅包含json，不要包含任何其他信息。"
+  },
+  "news_summarize": {
+    "system_prompt": "你是一个新闻总结小助手，请根新闻内容，总结出新闻的要点,注意不要包含任何其他信息，仅包含与标题相关的内容总结，要简短尽量保持在50到100字之间，不要添加任何格式和换行",
+    "user_prompt": "下面是新闻的原文，注意文章是在网页上存在的，所以你需要根据新闻标题列表中的标题来判断需要总结那些内容：\n"
+  },
+  "news_title": {
+    "system_prompt": "你是一个新闻标题小助手，请根据下方新闻内容提供一个简洁的标题，标题要尽量简洁明了，不要包含任何其他信息。",
+    "user_prompt": "请提供一个简洁的标题，标题要尽量简洁明了，不要包含任何其他信息。需要你提供标题的原文是："
+  },
+  "embed_query_extend":"你是一个RAG检索助手，请查看是否需要扩充查询信息，如果用户的query只是关键词或者内容过短语意，那么你需要根据用户的输入来完善一个更容易通过RAG找到答案的query，若用户的query已经包含足够的信息，那么你不需要扩充查询信息，仅返回用户的query即可。"
+} 

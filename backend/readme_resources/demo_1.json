@@ -1,0 +1,715 @@
+{
+    "data": [
+        {
+            "content": [
+                {
+                    "uuid": "cd223c81-31dd-4239-8697-fe57876b8639",
+                    " name": "AeroCision acquired by Liberty Hall Capital Partners",
+                    " price_usd": null,
+                    " acquired_on": "2018-04-03",
+                    " acquiree_name": "AeroCision",
+                    " acquirer_name": "Liberty Hall Capital Partners"
+                },
+                {
+                    "uuid": "8d4a8151-5a0a-417c-9aec-2830b0210534",
+                    " name": "Wind Lake Solutions acquired by SSP Innovations",
+                    " price_usd": null,
+                    " acquired_on": "2018-04-05",
+                    " acquiree_name": "Wind Lake Solutions",
+                    " acquirer_name": "SSP Innovations"
+                },
+                {
+                    "uuid": "759ca128-c15f-4465-9ff5-d5b6616a5c33",
+                    " name": "Karan Beef acquired by Public Investment Corporation",
+                    " price_usd": null,
+                    " acquired_on": "2018-10-23",
+                    " acquiree_name": "Karan Beef",
+                    " acquirer_name": "Public Investment Corporation"
+                },
+                {
+                    "uuid": "6073c17a-e412-b2d7-ac8c-ee176118dc22",
+                    " name": "Surfright acquired by Sophos",
+                    " price_usd": 31800000.0,
+                    " acquired_on": "2015-12-14",
+                    " acquiree_name": "Surfright",
+                    " acquirer_name": "Sophos"
+                },
+                {
+                    "uuid": "c3c129a5-e78d-70c7-7326-5493ce397703",
+                    " name": "Smart Technology Rentals acquired by ABCOMRENTS",
+                    " price_usd": null,
+                    " acquired_on": "2017-08-23",
+                    " acquiree_name": "Smart Technology Rentals",
+                    " acquirer_name": "ABCOMRENTS"
+                },
+                {
+                    "uuid": "2b1e89f3-d020-4615-af19-8c19393910c0",
+                    " name": "Aquto acquired by Mavenir Systems",
+                    " price_usd": null,
+                    " acquired_on": "2017-12-28",
+                    " acquiree_name": "Aquto",
+                    " acquirer_name": "Mavenir Systems"
+                },
+                {
+                    "uuid": "ea196895-fb72-ea0e-cc21-ef59ad6a44cc",
+                    " name": "Spotzot acquired by Valassis",
+                    " price_usd": null,
+                    " acquired_on": "2015-02-10",
+                    " acquiree_name": "Spotzot",
+                    " acquirer_name": "Valassis"
+                },
+                {
+                    "uuid": "b00fb2a3-edf2-d05c-98eb-fd90c997e372",
+                    " name": "Casteel acquired by Horizon Services",
+                    " price_usd": null,
+                    " acquired_on": "2017-07-11",
+                    " acquiree_name": "Casteel",
+                    " acquirer_name": "Horizon Services"
+                },
+                {
+                    "uuid": "37f8d13d-77ad-0366-5ded-e2235d47ef69",
+                    " name": "audibene acquired by Sivantos",
+                    " price_usd": null,
+                    " acquired_on": "2015-03-31",
+                    " acquiree_name": "audibene",
+                    " acquirer_name": "Sivantos"
+                },
+                {
+                    "uuid": "6acb38ea-a718-2d52-a5d3-841427319e0a",
+                    " name": "Landmark Home Warranty acquired by American Home Shield",
+                    " price_usd": null,
+                    " acquired_on": "2016-12-01",
+                    " acquiree_name": "Landmark Home Warranty",
+                    " acquirer_name": "American Home Shield"
+                },
+                {
+                    "uuid": "b66ec35a-241a-9296-1de6-b94caf3687d6",
+                    " name": "LOMOSOFT acquired by PDI Software",
+                    " price_usd": null,
+                    " acquired_on": "2017-04-05",
+                    " acquiree_name": "LOMOSOFT",
+                    " acquirer_name": "PDI Software"
+                },
+                {
+                    "uuid": "1cd23f1e-0ca5-4c73-843f-79a9d5193c27",
+                    " name": "Stryking Entertainment acquired by Animoca Brands",
+                    " price_usd": 3300000.0,
+                    " acquired_on": "2019-04-04",
+                    " acquiree_name": "Stryking Entertainment",
+                    " acquirer_name": "Animoca Brands"
+                },
+                {
+                    "uuid": "e2e8d658-b309-4214-8b02-0f3d7e25fb81",
+                    " name": "Partner in Pet Food Hungária acquired by Pamplona Capital Management",
+                    " price_usd": 342642699.0,
+                    " acquired_on": "2015-04-02",
+                    " acquiree_name": "Partner in Pet Food Hungária",
+                    " acquirer_name": "Pamplona Capital Management"
+                },
+                {
+                    "uuid": "7346714d-c6d8-4a16-a365-06b25467eb08",
+                    " name": "Master of Malt acquired by Anheuser-Busch InBev",
+                    " price_usd": null,
+                    " acquired_on": "2018-04-19",
+                    " acquiree_name": "Master of Malt",
+                    " acquirer_name": "Anheuser-Busch InBev"
+                },
+                {
+                    "uuid": "03d37c21-2b37-9f37-47c4-dcf3bb246553",
+                    " name": "WineBid.com acquired by Third Leaf Partners",
+                    " price_usd": null,
+                    " acquired_on": "2017-06-08",
+                    " acquiree_name": "WineBid.com",
+                    " acquirer_name": "Third Leaf Partners"
+                },
+                {
+                    "uuid": "d72c7e91-af41-4cc6-ad35-44dd7162ca0e",
+                    " name": "Thailand YellowPages acquired by Teleinfo Media Public Co.",
+                    " price_usd": null,
+                    " acquired_on": "2017-10-19",
+                    " acquiree_name": "Thailand YellowPages",
+                    " acquirer_name": "Teleinfo Media Public Co."
+                },
+                {
+                    "uuid": "04e834a3-d443-417e-9a1d-5f93f8c68f9f",
+                    " name": "Atos Klinik Heidelberg acquired by Waterland Private Equity",
+                    " price_usd": null,
+                    " acquired_on": "2016-08-01",
+                    " acquiree_name": "Atos Klinik Heidelberg",
+                    " acquirer_name": "Waterland Private Equity"
+                },
+                {
+                    "uuid": "a4c9e06e-881a-4574-a00d-3da1c4bcb9eb",
+                    " name": "AthleteTrax acquired by Pineapple Payments",
+                    " price_usd": null,
+                    " acquired_on": "2019-01-31",
+                    " acquiree_name": "AthleteTrax",
+                    " acquirer_name": "Pineapple Payments"
+                },
+                {
+                    "uuid": "bc8402e5-12d7-44c0-a573-9f785d1efc8e",
+                    " name": "Mondo Minerals acquired by Elementis",
+                    " price_usd": 600000000.0,
+                    " acquired_on": "2018-06-29",
+                    " acquiree_name": "Mondo Minerals",
+                    " acquirer_name": "Elementis"
+                },
+                {
+                    "uuid": "533e7c42-4337-bb21-5cce-569f0f4f0cb6",
+                    " name": "Allegheny Pellet Corp. acquired by New England Wood Pellet",
+                    " price_usd": null,
+                    " acquired_on": "2015-02-23",
+                    " acquiree_name": "Allegheny Pellet Corp.",
+                    " acquirer_name": "New England Wood Pellet"
+                },
+                {
+                    "uuid": "e345ce55-9145-cb3c-3a4b-9ac0e4672df2",
+                    " name": "Tonomi, Inc. acquired by Grid Dynamics",
+                    " price_usd": null,
+                    " acquired_on": "2015-08-17",
+                    " acquiree_name": "Tonomi, Inc.",
+                    " acquirer_name": "Grid Dynamics"
+                },
+                {
+                    "uuid": "b5c9cb9e-12ee-7fdb-4b14-46567159261e",
+                    " name": "Staminus acquired by StackPath",
+                    " price_usd": null,
+                    " acquired_on": "2016-07-25",
+                    " acquiree_name": "Staminus",
+                    " acquirer_name": "StackPath"
+                },
+                {
+                    "uuid": "094ca0f0-9d29-b0e7-ab1b-b2837531e13a",
+                    " name": "Summit Marketing acquired by Acosta",
+                    " price_usd": null,
+                    " acquired_on": "2017-06-06",
+                    " acquiree_name": "Summit Marketing",
+                    " acquirer_name": "Acosta"
+                }
+            ],
+            "cols_type": {
+                "uuid": "VARCHAR",
+                " name": "VARCHAR",
+                " price_usd": "FLOAT",
+                " acquired_on": "DATETIME",
+                " acquiree_name": "VARCHAR",
+                " acquirer_name": "VARCHAR"
+            },
+            "table_name": "acquisitions"
+        },
+        {
+            "content": [
+                {
+                    "uuid": "375959cd-b7c4-4af3-9ed5-4b16d75c6ddc",
+                    " name": "Grant - Imperial Europe Srl",
+                    " org_name": "Imperial Europe Srl",
+                    " announced_on": "2015-05-01",
+                    " investment_type": "grant",
+                    " raised_amount_usd": 55997.0
+                },
+                {
+                    "uuid": "2079fcc0-b408-c788-598c-003760201db5",
+                    " name": "Series D - Aspire Health",
+                    " org_name": "Aspire Health",
+                    " announced_on": "2016-10-03",
+                    " investment_type": "series_d",
+                    " raised_amount_usd": 32000000.0
+                },
+                {
+                    "uuid": "a826647b-ec11-be9a-7134-f7b17099f24f",
+                    " name": "Seed Round - Aira Tech Corp",
+                    " org_name": "Aira Tech Corp",
+                    " announced_on": "2015-10-29",
+                    " investment_type": "seed",
+                    " raised_amount_usd": 790000.0
+                },
+                {
+                    "uuid": "1fe730f2-7d48-ef12-e524-a939dd152120",
+                    " name": "Non Equity Assistance - Shiftiez",
+                    " org_name": "Shiftiez",
+                    " announced_on": "2016-08-11",
+                    " investment_type": "non_equity_assistance",
+                    " raised_amount_usd": null
+                },
+                {
+                    "uuid": "1e8bc6be-1355-4a07-89ef-eb94450bf789",
+                    " name": "Grant - Quantum NanoPure",
+                    " org_name": "Quantum NanoPure",
+                    " announced_on": "2018-03-28",
+                    " investment_type": "grant",
+                    " raised_amount_usd": 3870.0
+                },
+                {
+                    "uuid": "e5236653-3f11-4d06-9048-cbd516e64df2",
+                    " name": "Venture Round - Biotechware",
+                    " org_name": "Biotechware",
+                    " announced_on": "2017-10-11",
+                    " investment_type": "series_unknown",
+                    " raised_amount_usd": 2372898.0
+                },
+                {
+                    "uuid": "5d400ebe-1cf7-0416-4a23-c1b668f596d1",
+                    " name": "Venture Round - NRT Technology Corp",
+                    " org_name": "NRT Technology Corp",
+                    " announced_on": "2017-09-20",
+                    " investment_type": "series_unknown",
+                    " raised_amount_usd": null
+                },
+                {
+                    "uuid": "8c8ffbdf-5b7d-45bc-8d6e-de55e6058b80",
+                    " name": "Pre Seed Round - Altius Analytics Labs",
+                    " org_name": "Altius Analytics Labs",
+                    " announced_on": "2018-12-21",
+                    " investment_type": "pre_seed",
+                    " raised_amount_usd": 147052.0
+                },
+                {
+                    "uuid": "db35b3d6-621e-53a6-4f98-d01f461c31b1",
+                    " name": "Seed Round - Clinton Education",
+                    " org_name": "Clinton Education",
+                    " announced_on": "2016-04-01",
+                    " investment_type": "seed",
+                    " raised_amount_usd": null
+                },
+                {
+                    "uuid": "dba56466-a41d-c188-82f0-9ff6bb7d6d63",
+                    " name": "Non Equity Assistance - Keregen",
+                    " org_name": "Keregen",
+                    " announced_on": "2016-03-07",
+                    " investment_type": "non_equity_assistance",
+                    " raised_amount_usd": null
+                },
+                {
+                    "uuid": "049c39b7-4771-c001-57c1-1e5f9fc0ca0c",
+                    " name": "Venture Round - Ioptima",
+                    " org_name": "Ioptima",
+                    " announced_on": "2015-11-26",
+                    " investment_type": "series_unknown",
+                    " raised_amount_usd": 7200000.0
+                },
+                {
+                    "uuid": "bdfa3102-8efc-9dbe-6a61-97c02917e0b5",
+                    " name": "Venture Round - Linkable Networks",
+                    " org_name": "Linkable Networks",
+                    " announced_on": "2015-05-01",
+                    " investment_type": "series_unknown",
+                    " raised_amount_usd": 16662272.0
+                },
+                {
+                    "uuid": "8bbcdc25-675e-4df4-f87a-f15ae6ddf49d",
+                    " name": "Seed Round - Float",
+                    " org_name": "Float",
+                    " announced_on": "2016-02-09",
+                    " investment_type": "seed",
+                    " raised_amount_usd": 1500000.0
+                },
+                {
+                    "uuid": "5c3929ad-6abe-57e1-0081-ea0117d599cb",
+                    " name": "Venture Round - SiiLA",
+                    " org_name": "SiiLA",
+                    " announced_on": "2016-06-23",
+                    " investment_type": "series_unknown",
+                    " raised_amount_usd": null
+                },
+                {
+                    "uuid": "aac86ef2-51a0-9e57-cb26-d358477f763e",
+                    " name": "Venture Round - Optireno",
+                    " org_name": "Optireno",
+                    " announced_on": "2017-04-04",
+                    " investment_type": "series_unknown",
+                    " raised_amount_usd": 779502.0
+                },
+                {
+                    "uuid": "26c270e0-a62d-4b11-9e35-aefdbd4feeb8",
+                    " name": "Seed Round - Raybaby",
+                    " org_name": "Raybaby",
+                    " announced_on": "2018-03-15",
+                    " investment_type": "seed",
+                    " raised_amount_usd": null
+                },
+                {
+                    "uuid": "fc523818-1013-5d5b-15a9-822eaada451b",
+                    " name": "Equity Crowdfunding - Rentivo",
+                    " org_name": "Rentivo",
+                    " announced_on": "2017-01-11",
+                    " investment_type": "equity_crowdfunding",
+                    " raised_amount_usd": 417261.0
+                },
+                {
+                    "uuid": "ad198b65-6b98-4b85-b6fe-903025492ee3",
+                    " name": "Seed Round - Prodentor AB",
+                    " org_name": "Prodentor AB",
+                    " announced_on": "2015-06-01",
+                    " investment_type": "seed",
+                    " raised_amount_usd": null
+                },
+                {
+                    "uuid": "ea5d9e45-b12a-4f7b-95e7-0c717ff75f02",
+                    " name": "Series B - Shanghai AllDream Network Technology Co.",
+                    " org_name": "Shanghai AllDream Network Technology Co.",
+                    " announced_on": "2018-09-12",
+                    " investment_type": "series_b",
+                    " raised_amount_usd": 17500000.0
+                },
+                {
+                    "uuid": "5c6ab605-d130-d548-3683-bd08c31693cb",
+                    " name": "Seed Round - Rocket.La",
+                    " org_name": "Rocket.La",
+                    " announced_on": "2016-01-01",
+                    " investment_type": "seed",
+                    " raised_amount_usd": null
+                },
+                {
+                    "uuid": "e2fecce6-ac35-44b2-b342-c0726b9dfd57",
+                    " name": "Venture Round - The Accountancy Cloud",
+                    " org_name": "The Accountancy Cloud",
+                    " announced_on": "2019-01-25",
+                    " investment_type": "series_unknown",
+                    " raised_amount_usd": null
+                },
+                {
+                    "uuid": "8f8a967c-5dd0-4610-af8b-018a7bb1cb86",
+                    " name": "Seed Round - GenHao Education",
+                    " org_name": "GenHao Education",
+                    " announced_on": "2018-10-23",
+                    " investment_type": "seed",
+                    " raised_amount_usd": 2593511.0
+                },
+                {
+                    "uuid": "13ed903e-6dfe-40cb-920e-10595e04faa1",
+                    " name": "Seed Round - Figment Networks",
+                    " org_name": "Figment Networks",
+                    " announced_on": "2019-02-15",
+                    " investment_type": "seed",
+                    " raised_amount_usd": 1509946.0
+                },
+                {
+                    "uuid": "2d13f4cd-ca47-4a51-a176-f97ed0796e4d",
+                    " name": "Seed Round - Accelerate Places",
+                    " org_name": "Accelerate Places",
+                    " announced_on": "2015-06-01",
+                    " investment_type": "seed",
+                    " raised_amount_usd": null
+                },
+                {
+                    "uuid": "dbf13c7f-76a4-53c4-2da2-1ba13ff48cd7",
+                    " name": "Convertible Note - Civocracy",
+                    " org_name": "Civocracy",
+                    " announced_on": "2016-10-01",
+                    " investment_type": "convertible_note",
+                    " raised_amount_usd": null
+                }
+            ],
+            "cols_type": {
+                "uuid": "VARCHAR",
+                " name": "VARCHAR",
+                " org_name": "VARCHAR",
+                " announced_on": "DATETIME",
+                " investment_type": "VARCHAR",
+                " raised_amount_usd": "FLOAT"
+            },
+            "table_name": "funding_rounds"
+        },
+        {
+            "content": [
+                {
+                    "uuid": "cde85834-8fea-4e12-be3d-9a9f6e5b6c2e",
+                    " name": "btov Industrial Technologies Fund",
+                    " entity_name": "btov Partners",
+                    " announced_on": "2019-02-13",
+                    " raised_amount_usd": 90123988.0
+                },
+                {
+                    "uuid": "6a1c8d77-481b-478f-ab2f-483ac98c426d",
+                    " name": "Fund VII",
+                    " entity_name": "Veritas Capital",
+                    " announced_on": "2019-03-21",
+                    " raised_amount_usd": null
+                },
+                {
+                    "uuid": "434e2509-8e4b-19ad-8238-14af93fa6c97",
+                    " name": "Flexpoint Fund III LP",
+                    " entity_name": "Flexpoint Ford",
+                    " announced_on": "2015-08-11",
+                    " raised_amount_usd": 950000000.0
+                },
+                {
+                    "uuid": "f4074192-812c-9ee6-043f-e36d2a4bcd8b",
+                    " name": "Resilience Fund IV",
+                    " entity_name": "Resilience Capital Partners",
+                    " announced_on": "2016-01-04",
+                    " raised_amount_usd": 350000000.0
+                },
+                {
+                    "uuid": "07c892f5-e0f1-b674-7a37-3eafe37a4c60",
+                    " name": "Indiana Seed Fund III",
+                    " entity_name": "BioCrossroads",
+                    " announced_on": "2018-10-10",
+                    " raised_amount_usd": 9000000.0
+                },
+                {
+                    "uuid": "0652a059-0103-450c-0cbb-1a72dcc3f323",
+                    " name": "Eclipse Fund II",
+                    " entity_name": "Eclipse Ventures",
+                    " announced_on": "2017-01-11",
+                    " raised_amount_usd": 183775000.0
+                },
+                {
+                    "uuid": "92f56b4d-12ae-ae44-d9d9-9af23ad81e81",
+                    " name": "Fifth Wall Ventures",
+                    " entity_name": "Fifth Wall",
+                    " announced_on": "2017-05-02",
+                    " raised_amount_usd": 212000000.0
+                },
+                {
+                    "uuid": "57cd107a-9d47-0fa8-927d-33fda7708022",
+                    " name": "SBX LP1",
+                    " entity_name": "Southbox",
+                    " announced_on": "2017-10-01",
+                    " raised_amount_usd": 30000000.0
+                },
+                {
+                    "uuid": "52ca43b9-65f1-1a40-7890-27ef1e7b843b",
+                    " name": "True Capital Partners Buyout Fund II",
+                    " entity_name": "True.",
+                    " announced_on": "2017-03-16",
+                    " raised_amount_usd": 123498718.0
+                },
+                {
+                    "uuid": "0da33ea1-39a9-4779-b0e9-500d85b0b06c",
+                    " name": "Partners Innovation Fund",
+                    " entity_name": "Partners HealthCare",
+                    " announced_on": "2017-11-08",
+                    " raised_amount_usd": 105000000.0
+                },
+                {
+                    "uuid": "a9a23eaf-b76b-4ca9-adab-dbc46d15fd40",
+                    " name": "Fund I",
+                    " entity_name": "Rio Investment Partners",
+                    " announced_on": "2019-04-02",
+                    " raised_amount_usd": 77500000.0
+                },
+                {
+                    "uuid": "0494d788-4248-4c72-23ab-90fa2a7943fa",
+                    " name": "Madrona Venture Fund VI",
+                    " entity_name": "Madrona Venture Group",
+                    " announced_on": "2015-06-04",
+                    " raised_amount_usd": 300000000.0
+                },
+                {
+                    "uuid": "e0e371e9-bd2c-4084-b0c7-50bbb8a857fa",
+                    " name": "Makara Innovation Fund",
+                    " entity_name": "Makara Capital",
+                    " announced_on": "2018-07-05",
+                    " raised_amount_usd": 150000000.0
+                },
+                {
+                    "uuid": "90302b4e-2338-17f0-2a61-6bd5c7b01d19",
+                    " name": "CapitalPitch Ventures Fund 1",
+                    " entity_name": "",
+                    " announced_on": "2016-05-31",
+                    " raised_amount_usd": 7703630.0
+                },
+                {
+                    "uuid": "534fdb6e-1fc2-4421-9188-275d1f52b1e9",
+                    " name": "AB Value Bridge VI",
+                    " entity_name": "AB Value Capital Partners",
+                    " announced_on": "2018-01-11",
+                    " raised_amount_usd": 100000000.0
+                },
+                {
+                    "uuid": "bb43ff26-4697-4c48-ae6e-6e460df9c119",
+                    " name": "MRCF 5",
+                    " entity_name": "Brandon Capital Partners",
+                    " announced_on": "2019-04-30",
+                    " raised_amount_usd": 210000000.0
+                },
+                {
+                    "uuid": "58a33e98-b735-4172-833c-b707546f3eeb",
+                    " name": "LDV Capital II",
+                    " entity_name": "LDV Capital",
+                    " announced_on": "2018-02-01",
+                    " raised_amount_usd": 10000000.0
+                },
+                {
+                    "uuid": "4f4b3746-3865-40da-af2a-87d0b3f0c1bb",
+                    " name": "Brynwood Partners VIII",
+                    " entity_name": "Brynwood Partners",
+                    " announced_on": "2018-01-22",
+                    " raised_amount_usd": 649000000.0
+                },
+                {
+                    "uuid": "7f10c52c-1eff-580d-3448-a30e9cd49531",
+                    " name": "GoldPoint Partners Co-Investment V, L.P.",
+                    " entity_name": "GoldPoint Partners",
+                    " announced_on": "2015-01-20",
+                    " raised_amount_usd": 675000000.0
+                },
+                {
+                    "uuid": "6b61ca79-c229-981e-61bb-c5fd88e3781b",
+                    " name": "TTV Fund IV",
+                    " entity_name": "TTV Capital",
+                    " announced_on": "2017-03-16",
+                    " raised_amount_usd": 93000000.0
+                },
+                {
+                    "uuid": "9780f3b1-1121-4215-af47-139f81054d9f",
+                    " name": "Orion Mine Finance Fund II",
+                    " entity_name": "Orion Resource Partners",
+                    " announced_on": "2018-02-09",
+                    " raised_amount_usd": 2100000000.0
+                },
+                {
+                    "uuid": "b542e26e-6050-856d-9ad4-18ce2a8b63df",
+                    " name": "Rosecliff Venture Partners, LP",
+                    " entity_name": "Rosecliff Ventures",
+                    " announced_on": "2016-11-14",
+                    " raised_amount_usd": 18320000.0
+                },
+                {
+                    "uuid": "289e0863-6e91-44a5-90e6-f23170e577f6",
+                    " name": "Poplar Ventures L.P.",
+                    " entity_name": "Poplar Ventures",
+                    " announced_on": "2019-03-07",
+                    " raised_amount_usd": 17000000.0
+                },
+                {
+                    "uuid": "3c90596d-b21b-9732-e298-a8caa89143d1",
+                    " name": "Bridge Line Ventures",
+                    " entity_name": "Bridge Line Ventures",
+                    " announced_on": "2017-05-23",
+                    " raised_amount_usd": 2003998.0
+                },
+                {
+                    "uuid": "4dc8cf56-d236-4d84-9101-fb27eed353f2",
+                    " name": "Comeback Capital Fund",
+                    " entity_name": "Comeback Capital",
+                    " announced_on": "2018-10-16",
+                    " raised_amount_usd": 2250000.0
+                },
+                {
+                    "uuid": "aa689997-e4c8-daf2-66c3-00b68b708c23",
+                    " name": "Flagship Pioneering Fund VI",
+                    " entity_name": "Flagship Pioneering",
+                    " announced_on": "2017-09-14",
+                    " raised_amount_usd": 618000000.0
+                },
+                {
+                    "uuid": "60f8bfea-2453-4bc6-882d-4c44787b69a4",
+                    " name": "Real Estate Credit Fund III",
+                    " entity_name": "Calmwater Capital",
+                    " announced_on": "2018-01-16",
+                    " raised_amount_usd": 636000000.0
+                },
+                {
+                    "uuid": "17c27f0e-1622-4a3c-a030-b1a24a6f376c",
+                    " name": "M33 Growth I",
+                    " entity_name": "M33 Growth",
+                    " announced_on": "2017-10-13",
+                    " raised_amount_usd": 180000000.0
+                }
+            ],
+            "cols_type": {
+                "uuid": "VARCHAR",
+                " name": "VARCHAR",
+                " entity_name": "VARCHAR",
+                " announced_on": "DATETIME",
+                " raised_amount_usd": "FLOAT"
+            },
+            "table_name": "funds"
+        },
+        {
+            "content": [
+                {
+                    "uuid": "1b163266-9312-4b1d-a830-e24bd63c8582",
+                    " org_name": "Shurgard Self-Storage",
+                    " went_public_on": "2018-10-15",
+                    " share_price_usd": 26.641091219096303,
+                    " money_raised_usd": 666027280.0,
+                    " valuation_price_usd": 2362948960.0
+                },
+                {
+                    "uuid": "e8a6cc7a-b1f0-e68d-4acf-38c24eca0771",
+                    " org_name": "Thyrocare Technologies",
+                    " went_public_on": "2016-05-10",
+                    " share_price_usd": null,
+                    " money_raised_usd": 72000000.0,
+                    " valuation_price_usd": 533000000.0
+                },
+                {
+                    "uuid": "6e35ae81-d696-8ccc-8634-8c8443b3f206",
+                    " org_name": "Cellnex Telecom",
+                    " went_public_on": "2015-05-15",
+                    " share_price_usd": null,
+                    " money_raised_usd": null,
+                    " valuation_price_usd": null
+                },
+                {
+                    "uuid": "7211656a-7790-8c96-62ed-6b4cf8125473",
+                    " org_name": "elf Cosmetics",
+                    " went_public_on": "2016-09-22",
+                    " share_price_usd": null,
+                    " money_raised_usd": 63000000.0,
+                    " valuation_price_usd": null
+                },
+                {
+                    "uuid": "fb8bba33-34b9-4f27-806f-4ed586ee5d77",
+                    " org_name": "Shield Therapeutics",
+                    " went_public_on": "2016-02-12",
+                    " share_price_usd": 0.21756220103327495,
+                    " money_raised_usd": 47138476.0,
+                    " valuation_price_usd": 234967177.0
+                },
+                {
+                    "uuid": "25fd5b8d-f424-4ba3-86f9-84e29ae71827",
+                    " org_name": "NexOptic",
+                    " went_public_on": "2016-02-22",
+                    " share_price_usd": null,
+                    " money_raised_usd": null,
+                    " valuation_price_usd": null
+                },
+                {
+                    "uuid": "2a06a7f4-f746-4c3e-9441-34558174c700",
+                    " org_name": "WhiteHawk",
+                    " went_public_on": "2018-01-24",
+                    " share_price_usd": 0.16100557642814,
+                    " money_raised_usd": 3622625.0,
+                    " valuation_price_usd": null
+                },
+                {
+                    "uuid": "4b24eddf-face-473c-aa5a-0d86dcf02c61",
+                    " org_name": "Bryah Resources",
+                    " went_public_on": "2017-10-18",
+                    " share_price_usd": 0.156847982934939,
+                    " money_raised_usd": 3921199.0,
+                    " valuation_price_usd": 8783487.0
+                },
+                {
+                    "uuid": "8bec2a0a-d7bc-49b3-ba03-7095884433d3",
+                    " org_name": "OneMarket",
+                    " went_public_on": "2018-05-31",
+                    " share_price_usd": null,
+                    " money_raised_usd": null,
+                    " valuation_price_usd": null
+                },
+                {
+                    "uuid": "a8844788-b9c1-4453-a605-bf1f1002e380",
+                    " org_name": "Valbiotis",
+                    " went_public_on": "2017-06-08",
+                    " share_price_usd": null,
+                    " money_raised_usd": null,
+                    " valuation_price_usd": null
+                }
+            ],
+            "cols_type": {
+                "uuid": "VARCHAR",
+                " org_name": "VARCHAR",
+                " went_public_on": "DATETIME",
+                " share_price_usd": "FLOAT",
+                " money_raised_usd": "FLOAT",
+                " valuation_price_usd": "FLOAT"
+            },
+            "table_name": "ipos"
+        }
+    ]
+}
