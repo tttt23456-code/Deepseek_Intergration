@@ -12,10 +12,11 @@ from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 # ================= 1. 基础配置 =================
-FOLDER_PATH = r"C:\Users\taotao-x1\OneDrive\AI_Knowledge"
+#FOLDER_PATH = r"C:\Users\taotao-x1\OneDrive\AI_Knowledge"
+FOLDER_PATH = r"C:\Users\ttwqsup\OneDrive\AI_Knowledge"
 
 # Embedding 引擎开关："local"（本地 BGE）或 "cloud"（云端兼容 Embedding 接口）
-EMBEDDING_MODE = "local"
+EMBEDDING_MODE = "cloud"
 
 # 若已建库且不想重复写入，保持 False；想重新切块入库时改为 True
 FORCE_REBUILD = False
@@ -27,9 +28,9 @@ DEEPSEEK_BASE_URL = "https://api.deepseek.com"
 DEEPSEEK_MODEL = "deepseek-chat"
 
 # 云端 Embedding 配置（仅在 EMBEDDING_MODE == "cloud" 时生效）
-CLOUD_EMBEDDING_API_KEY = "你的_CLOUD_EMBEDDING_API_KEY"
-CLOUD_EMBEDDING_BASE_URL = "https://api.openai.com/v1"
-CLOUD_EMBEDDING_MODEL = "text-embedding-3-small"
+CLOUD_EMBEDDING_API_KEY = "-"
+CLOUD_EMBEDDING_BASE_URL = "https://open.bigmodel.cn/api/paas/v4/"
+CLOUD_EMBEDDING_MODEL = "embedding-3"
 
 
 def get_embeddings_and_db_dir(mode: str):
@@ -49,7 +50,7 @@ def get_embeddings_and_db_dir(mode: str):
             base_url=CLOUD_EMBEDDING_BASE_URL,
             model=CLOUD_EMBEDDING_MODEL,
         )
-        return emb, "./chroma_db_cloud"
+        return emb, "./chroma_db_zhipu"
 
     raise ValueError(f"不支持的 EMBEDDING_MODE: {mode}，请使用 'local' 或 'cloud'")
 
