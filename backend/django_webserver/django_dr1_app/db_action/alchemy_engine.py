@@ -18,9 +18,10 @@ class SqlUtils:
         self.db_port = self.db_config["port"]
         self.forbidden_table_names = self.db_config["forbidden_table_names"]
         self.db_name = self.db_config["db_name"]
-        self.sql_url = (f"mariadb+pymysql://{self.db_user}:{self.db_pwd}@{self.db_host}:{self.db_port}/{self.db_name}"
-                        f"?charset=utf8mb4")
+        #self.sql_url = (f"mariadb+pymysql://{self.db_user}:{self.db_pwd}@{self.db_host}:{self.db_port}/{self.db_name}"
+         #               f"?charset=utf8mb4")
         #self.engine = create_engine(self.sql_url,echo=False,pool_pre_ping=True,pool_recycle=3600)
+        self.sql_url = "sqlite:///db.sqlite3"
         self.engine = create_engine(self.sql_url,echo=False)
         self.create_db_tables(self.engine)
         self.col_names_map = self.get_col_names_map()

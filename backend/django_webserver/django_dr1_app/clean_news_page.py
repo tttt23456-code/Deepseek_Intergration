@@ -1,8 +1,8 @@
 import re
 import time
 import traceback
+import chardet
 
-import cchardet
 import lxml
 import lxml.html
 from lxml.html import HtmlComment
@@ -94,7 +94,7 @@ class MainContent:
         ''' return (title, etree_of_main_content_block)
         '''
         if isinstance(html, bytes):
-            encoding = cchardet.detect(html)['encoding']
+            encoding = chardet.detect(html)['encoding']
             if encoding is None:
                 return None, None
             html = html.decode(encoding, 'ignore')

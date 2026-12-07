@@ -25,6 +25,6 @@ chroma_langchain_db/*
 *.xlsx
 *.csv
 
-
+venv/
 alternative_service/chroma_langchian_db/
 

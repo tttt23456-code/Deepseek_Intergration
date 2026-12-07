@@ -94,15 +94,20 @@ WSGI_APPLICATION = 'django_dr1_project.wsgi.application'
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 import pymysql
 pymysql.install_as_MySQLdb()
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.mysql',
+#         'NAME': 'deep_users',
+#         'USER': 'deep_dev',
+#         'PASSWORD':'54448LOGin',
+#         'HOST':'127.0.0.1',
+#         'PORT': '3306',
+#     }
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'deep_users',
-        'USER': 'deep_dev',
-        'PASSWORD':'54448LOGin',
-        'HOST':'127.0.0.1',
-        'PORT': '3306',
-    }
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
 }
 
 

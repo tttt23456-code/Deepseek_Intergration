@@ -9,6 +9,33 @@ import os
 import pandas as pd
 import uuid
 import re
+import json
+import os
+from django.conf import settings
+from langchain_openai import ChatOpenAI
+
+def get_llm_client(provider="deepseek"):
+    """
+    根据前端传来的 provider 动态获取大模型实例。
+    可选值: 'local_vllm', 'deepseek', 'kimi'
+    """
+    # 读取你刚才修改的 cloud_api_config.json
+    config_path = os.path.join(settings.BASE_DIR, 'django_dr1_app', 'cloud_api_config.json')
+    with open(config_path, "r", encoding="utf-8") as f:
+        configs = json.load(f)
+        
+    # 获取对应模型的配置，如果传入未知的 provider，默认使用 deepseek
+    config = configs.get(provider, configs.get("deepseek"))
+    
+    # 统一使用 ChatOpenAI 类，通过替换 base_url 兼容所有模型
+    llm = ChatOpenAI(
+        model_name=config["model_name"],
+        openai_api_key=config["api_key"],
+        openai_api_base=config["base_url"],
+        streaming=True,  # 确保流式输出开启
+        temperature=0.7
+    )
+    return llm
 
 class ChatUtils:
 
@@ -21,6 +48,8 @@ class ChatUtils:
         #                                store_dir="./")
         self.client = OpenAI(api_key=self.configs["api_key"],
                              base_url=self.configs["chat_api_url"])
+        # 接入支持多模型的 LangChain 客户端（暂时先写死 deepseek 用于测试）
+        self.llm = get_llm_client(provider="deepseek")
         self.sql_prompt_mapper = self.configs["sql_chat_mapping"]
         self.sql_engine = SqlUtils()
         self.table_col_info_dict = self.static_column_info()
@@ -49,7 +78,10 @@ class ChatUtils:
 
 
     def static_column_info(self):
-        table_col_info = pd.read_excel("table_col_info.xlsx")
+        # 获取当前 chat_utils.py 所在的文件夹路径
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        file_path = os.path.join(current_dir, "table_col_info.xlsx")
+        table_col_info = pd.read_excel(file_path)
         table_col_info = table_col_info.to_dict(orient="records")
         table_col_info_dict = {}
         for rows in table_col_info:
@@ -666,8 +698,16 @@ class ChatUtils:
 
 
 if __name__ == "__main__":
-    get_chat_response("中国目前是世界上发展最快的国家，这得力于改革开放以及其带来的巨大发展空间"
-                      "/n/n 目前来讲从科技方面的发展来看，中国在软件应用方面已经取得了很大的成果，但是在硬件制造方面"
-                      "仍然整体处于落后趋势，尤其是在光刻芯片生产领域，存在技术缺陷，目前所生产的低纳米级芯片良品率很低。"
-                      "是需要重点突破的项目。",
-                      "目前中国在科技方面的发展主要成果在哪些方面？")
+    # 先实例化 ChatUtils (传入你本地的配置文件名)
+    chat = ChatUtils(config_file_path="chat_config.json") 
+    
+    # 准备测试的上下文和问题
+    context = ("中国目前是世界上发展最快的国家，这得力于改革开放以及其带来的巨大发展空间\n\n"
+               "目前来讲从科技方面的发展来看，中国在软件应用方面已经取得了很大的成果，但是在硬件制造方面"
+               "仍然整体处于落后趋势，尤其是在光刻芯片生产领域，存在技术缺陷，目前所生产的低纳米级芯片良品率很低。"
+               "是需要重点突破的项目。")
+    query = "目前中国在科技方面的发展主要成果在哪些方面？"
+    
+    # 调用实例方法并打印结果
+    res = chat.get_chat_response(user_query=query)
+    print("模型返回结果:", res)

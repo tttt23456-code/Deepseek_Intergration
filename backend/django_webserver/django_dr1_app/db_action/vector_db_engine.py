@@ -4,7 +4,7 @@ from chromadb.config import Settings
 from sklearn.cluster import DBSCAN
 import ollama  # 导入 ollama 库
 #from langchain_ollama import OllamaEmbeddings  # 导入 OllamaEmbeddings
-from langchain.text_splitter import RecursiveCharacterTextSplitter  # 导入文本分割器
+from langchain_text_splitters import RecursiveCharacterTextSplitter  # 导入文本分割器
 from concurrent.futures import ThreadPoolExecutor  # 导入线程池执行器
 from langchain_chroma import Chroma  # 导入 Chroma 向量数据库
 from django_dr1_app.langchain_api.document_loaders import PdfDocLoader  # 导入 PDF 文档加载器

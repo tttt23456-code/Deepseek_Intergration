@@ -14,7 +14,7 @@ blinker==1.9.0
 Brotli==1.1.0
 build==1.2.2.post1
 cachetools==5.5.2
-cchardet==2.1.7
+# cchardet==2.1.7
 certifi==2025.7.14
 cffi==1.17.1
 charset-normalizer==3.4.2
@@ -176,7 +176,7 @@ typing-inspection==0.4.1
 tzdata==2025.2
 urllib3==2.5.0
 uvicorn==0.35.0
-uvloop==0.21.0
+#  uvloop==0.21.0  
 watchfiles==1.1.0
 webdriver-manager==4.0.2
 websocket-client==1.8.0
