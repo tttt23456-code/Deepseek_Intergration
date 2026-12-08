@@ -1,7 +1,10 @@
 
 import os
-import warnings
+from dotenv import load_dotenv
+from pathlib import Path
+load_dotenv()
 
+import warnings
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 from langchain_community.document_loaders import DirectoryLoader, PyPDFLoader
@@ -10,6 +13,48 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+# 锁定当前文件所在目录，防止 Django 从 manage.py 启动时路径错位
+BASE_DIR = Path(__file__).resolve().parent
+ZHIPU_DB_DIR = str(Path.home() / "chroma_db_zhipu")
+
+# 全局缓存，Django 启动后只在首次请求时加载一次向量库
+_CACHED_DB = None
+
+def get_vectorstore():
+    global _CACHED_DB
+    if _CACHED_DB is None:
+        embeddings, _ = get_embeddings_and_db_dir("cloud")
+        # 直接使用绝对路径加载已有向量库
+        _CACHED_DB = build_or_load_vectorstore(
+            folder_path=FOLDER_PATH,
+            persist_dir=ZHIPU_DB_DIR,
+            embeddings=embeddings,
+            force_rebuild=False,
+        )
+    return _CACHED_DB
+
+def query_rag(question: str, k: int = 3) -> dict:
+    """供 Django 接口调用的标准 RAG 查询函数"""
+    db = get_vectorstore()
+    docs = db.similarity_search(question, k=k)
+    
+    # 整理参考来源，方便前端展示引用
+    sources = [
+        {
+            "source": os.path.basename(doc.metadata.get("source", "未知文档")),
+            "page": doc.metadata.get("page", 0) + 1,
+            "snippet": doc.page_content[:150],
+        }
+        for doc in docs
+    ]
+    
+    answer = ask_knowledge_base(db=db, question=question, k=k)
+    return {
+        "question": question,
+        "answer": answer,
+        "sources": sources,
+    }
 
 # ================= 1. 基础配置 =================
 #FOLDER_PATH = r"C:\Users\taotao-x1\OneDrive\AI_Knowledge"
@@ -23,12 +68,12 @@ FORCE_REBUILD = False
 
 # 大语言模型（LLM）：使用 DeepSeek 生成最终回答
 # 建议后续迁移至环境变量或配置文件，用完也建议在控制台轮换 Key
-DEEPSEEK_API_KEY = "-"
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY")
 DEEPSEEK_BASE_URL = "https://api.deepseek.com"
 DEEPSEEK_MODEL = "deepseek-chat"
 
 # 云端 Embedding 配置（仅在 EMBEDDING_MODE == "cloud" 时生效）
-CLOUD_EMBEDDING_API_KEY = "-"
+CLOUD_EMBEDDING_API_KEY = os.getenv("ZHIPU_API_KEY")
 CLOUD_EMBEDDING_BASE_URL = "https://open.bigmodel.cn/api/paas/v4/"
 CLOUD_EMBEDDING_MODEL = "embedding-3"
 
@@ -140,7 +185,7 @@ def main():
         force_rebuild=FORCE_REBUILD,
     )
 
-    query = "万界数据公司的核心业务或者主营方向是什么？"
+    query = "奥克兰大学更换代理填写的主要信息是什么？"
     final_answer = ask_knowledge_base(db=db, question=query, k=3)
 
     print("=" * 50)

@@ -49,9 +49,38 @@ from django_dr1_app.chat_utils import ChatUtils
 from .serializers import UserRegistrationSerializer, UserLoginSerializer
 from .models import UserProfile
 
+import json
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+from .knowledge_loader import query_rag
+
+@csrf_exempt
+@require_POST
+def rag_ask_view(request):
+    try:
+        body = json.loads(request.body.decode("utf-8"))
+        question = body.get("question", "").strip()
+        k = int(body.get("k", 3))
+
+        if not question:
+            return JsonResponse({"error": "question 参数不能为空"}, status=400)
+
+        result = query_rag(question=question, k=k)
+        return JsonResponse(result, status=200, json_dumps_params={"ensure_ascii": False})
+
+    except json.JSONDecodeError:
+        return JsonResponse({"error": "请求体必须是合法的 JSON"}, status=400)
+    except Exception as e:
+        return JsonResponse({"error": f"RAG 服务异常: {str(e)}"}, status=500)
+
 # Create your views here.
 
-chat_engine = ChatUtils("django_dr1_app/chat_config.toml")
+try:
+    chat_engine = ChatUtils("django_dr1_app/chat_config.toml")
+except Exception as e:
+    print(f"⚠️ 跳过旧版 chat_engine 初始化（缺少本地配置表）: {e}")
+    chat_engine = None
 sql_engine = SqlUtils()
 vector_engines = {"admin":VectorDataHandle(db_name="admin",embedding_model="cloud_api",store_dir="./admin"),
                   "user":VectorDataHandle(db_name="user",embedding_model="cloud_api",store_dir="./user")}

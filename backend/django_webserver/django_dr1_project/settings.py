@@ -27,7 +27,7 @@ SECRET_KEY = 'django-insecure-ahs020a1%a6e=ed=&&=(p^*dq-=x%89^*%fkg8z(snv2tox+r8
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["123.56.97.152"]
+ALLOWED_HOSTS = ["123.56.97.152","127.0.0.1", "localhost"]
 
 EMAIL_USE_TLS = EMAIL_USE_TLS 
 EMAIL_HOST = EMAIL_HOST
