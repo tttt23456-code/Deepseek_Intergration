@@ -22,6 +22,11 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 import requests
 from langchain_core.documents import Document
 
+import jieba
+from langchain_core.documents import Document
+from .fulltext_indexer import search_fulltext
+from langchain_core.documents import Document
+
 # 锁定当前文件所在目录，防止 Django 从 manage.py 启动时路径错位
 BASE_DIR = Path(__file__).resolve().parent
 ZHIPU_DB_DIR = str(Path.home() / "chroma_db_zhipu")
@@ -42,26 +47,88 @@ def get_vectorstore():
         )
     return _CACHED_DB
 
+def hybrid_retrieve(db, question: str, k: int = 5) -> list[Document]:
+    """混合检索：向量扩大召回 + 标题/正文关键词精准加权"""
+    # 1. 提取问题中的核心词（过滤单字和常见停用词）
+    stop_words = {"多少", "什么", "怎么", "如何", "哪些", "请问", "一下", "可以", "关于", "目前", "今年", "明年"}
+    keywords = [
+        w.strip() for w in jieba.cut_for_search(question)
+        if len(w.strip()) >= 2 and w.strip() not in stop_words
+    ]
+
+    # 2. 向量扩大召回（先捞 20 条，避免漏掉）
+    candidates = db.similarity_search(question, k=max(k * 4, 20))
+    seen_contents = {doc.page_content for doc in candidates}
+
+    # 3. 精准补捞：直接去 ChromaDB 查正文或标题里包含核心词的切片
+    #    解决“达梦”被“营收预期”淹没的问题
+    if keywords:
+        raw_data = db.get(include=["documents", "metadatas"])
+        docs_all = raw_data.get("documents", [])
+        metas_all = raw_data.get("metadatas", [])
+
+        title_hits = []
+        for text, meta in zip(docs_all, metas_all):
+            if not text or text in seen_contents:
+                continue
+            src = (meta or {}).get("source", "")
+            # 只要笔记标题（如 "Notion: 达梦专家"）命中任意核心词，强制拉入候选池
+            if any(kw.lower() in src.lower() for kw in keywords):
+                title_hits.append(Document(page_content=text, metadata=meta or {}))
+                seen_contents.add(text)
+                if len(title_hits) >= 15:  # 防止单篇超长笔记占满
+                    break
+        candidates = title_hits + candidates
+
+    # 4. 轻量重排（Rerank）：标题命中 > 正文命中 > 原始向量顺序
+    def score_doc(doc: Document) -> int:
+        src = doc.metadata.get("source", "").lower()
+        content = doc.page_content.lower()
+        score = 0
+        for kw in keywords:
+            kw_l = kw.lower()
+            if kw_l in src:
+                score += 10  # 标题直接命中公司名/主题，最高权重
+            if kw_l in content:
+                score += 3   # 正文包含关键词，次高权重
+        return score
+
+    # 稳定排序：同分时保留原有的向量相似度顺序
+    candidates.sort(key=score_doc, reverse=True)
+    return candidates[:k]
+
+
 def query_rag(question: str, k: int = 3, history: list = None) -> dict:
     """供 Django 接口调用的标准 RAG 查询函数（支持多轮上下文）"""
     db = get_vectorstore()
-    docs = db.similarity_search(question, k=k)
+   # 1. 左路：ChromaDB 混合检索（查 Notion 笔记 + 核心文档）
+    docs = hybrid_retrieve(db, question, k=k)
 
-    # 整理参考来源，方便前端展示引用
-    sources = [
-        {
-            "source": os.path.basename(doc.metadata.get("source", "未知文档")),
-            "page": doc.metadata.get("page", 0) + 1,
+    sources = []
+    context_parts = []
+
+    for doc in docs:
+        src = os.path.basename(doc.metadata.get("source", "未知文档"))
+        page = doc.metadata.get("page", 0) + 1
+        sources.append({
+            "source": src,
+            "page": page,
             "snippet": doc.page_content[:150],
-        }
-        for doc in docs
-    ]
+        })
+        context_parts.append(f"[来源: {src} 第{page}页]\n{doc.page_content}")
 
-    # 拼接检索到的上下文文本
-    context = "\n\n".join(
-        f"[来源: {os.path.basename(doc.metadata.get('source', '未知文档'))} 第{doc.metadata.get('page', 0) + 1}页]\n{doc.page_content}"
-        for doc in docs
-    )
+    # 2. 右路：SQLite FTS5 全文检索（查本地海量文件夹，0 Token 消耗）
+    ft_hits = search_fulltext(question, top_k=3)
+    for hit in ft_hits:
+        sources.append({
+            "source": hit["source"],
+            "page": 0,
+            "snippet": hit["content"][:150],
+        })
+        context_parts.append(f"[来源: {hit['source']}]\n{hit['content']}")
+
+    # 合并两路检索结果
+    context = "\n\n---\n\n".join(context_parts)
 
     # 构造发送给 DeepSeek 的多轮消息列表
     messages = [
@@ -499,7 +566,9 @@ def sync_notion_pages(max_pages: int = 20) -> dict:
             },
         )
         chunks = splitter.split_documents([doc])
-        chunks = splitter.split_documents([doc])
+        for c in chunks:
+             c.page_content = f"【{title}】\n{c.page_content}"
+
         if chunks:
             # 智谱 Embedding 单次最多 64 条，按 32 条分批写入
             batch_size = 32
