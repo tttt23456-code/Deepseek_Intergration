@@ -41,4 +41,5 @@ urlpatterns = [
     path("get_finance_graph_data", views.get_finance_graph_data, name="get_finance_graph_data"),
     path("rag/ask/", views.rag_ask_view, name="rag_ask"),
     path("rag/sync/", views.rag_sync_view, name="rag_sync"),
+    path("rag/sync-notion/", views.rag_sync_notion_view, name="rag_sync_notion"),
 ]

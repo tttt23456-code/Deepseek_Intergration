@@ -54,7 +54,7 @@ import json
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
-from .knowledge_loader import query_rag
+from .knowledge_loader import query_rag, sync_notion_pages
 
 @csrf_exempt
 @require_POST
@@ -1322,3 +1322,11 @@ def add_news_entry(request):
         "data": "news items added to database"
     }, status=status.HTTP_200_OK)
 
+@csrf_exempt
+@require_POST
+def rag_sync_notion_view(request):
+    try:
+        result = sync_notion_pages(max_pages=20)
+        return JsonResponse(result, status=200, json_dumps_params={"ensure_ascii": False})
+    except Exception as e:
+        return JsonResponse({"error": f"Notion 同步异常: {str(e)}"}, status=500)

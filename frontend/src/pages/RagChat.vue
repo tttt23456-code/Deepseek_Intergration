@@ -34,6 +34,13 @@
         >
           清空对话
         </button>
+        <button
+       @click="syncNotion"
+       :disabled="syncingNotion"
+       class="px-3 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 disabled:opacity-50 border border-indigo-200 rounded-lg text-xs font-medium transition"
+     >
+       {{ syncingNotion ? '同步 Notion 中...' : '同步 Notion' }}
+     </button>
       </div>
     </header>
 
@@ -144,6 +151,7 @@ const question = ref('')
 const topK = ref(3)
 const loading = ref(false)
 const syncing = ref(false)
+const syncingNotion = ref(false)
 const messages = ref([])
 const chatContainer = ref(null)
 
@@ -179,6 +187,34 @@ const syncKnowledgeBase = async () => {
     await scrollToBottom()
   } finally {
     syncing.value = false
+  }
+}
+
+const syncNotion = async () => {
+  if (syncingNotion.value) return
+  syncingNotion.value = true
+  try {
+    const res = await fetch('/api/rag/sync-notion/', { method: 'POST' })
+    const data = await res.json()
+    if (!res.ok) {
+      throw new Error(data.error || ('Notion 同步失败 (' + res.status + ')'))
+    }
+
+    const tip = data.added_pages > 0
+      ? 'Notion 同步完成：新增/更新 ' + data.added_pages + ' 篇笔记（' + data.added_chunks + ' 个切片），跳过 ' + data.skipped_pages + ' 篇未变动笔记。'
+      : 'Notion 笔记已是最新状态（跳过 ' + data.skipped_pages + ' 篇未变动笔记，0 Token 消耗）。'
+
+    messages.value.push({ role: 'assistant', content: tip })
+    await scrollToBottom()
+  } catch (err) {
+    messages.value.push({
+      role: 'assistant',
+      content: 'Notion 同步出错：' + err.message,
+      isError: true
+    })
+    await scrollToBottom()
+  } finally {
+    syncingNotion.value = false
   }
 }
 
