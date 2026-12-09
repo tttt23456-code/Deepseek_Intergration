@@ -13,6 +13,7 @@ import Contact from './pages/Contact.vue'
 import Database from './pages/Database.vue'
 import NewsDetail from './pages/NewsDetail.vue'
 import CalculatorStatic from './pages/CalculatorStatic.vue'
+import RagChat from './pages/RagChat.vue'
 
 // Create router
 const router = createRouter({
@@ -22,6 +23,7 @@ const router = createRouter({
     { path: '/news', component: News },
     { path: '/database', component: Database },
     { path: '/contact', component: Contact },
+    { path: '/rag', component: RagChat, meta: { title: '知识库问答' } },
     { path: '/calculator', component: CalculatorStatic, meta: { title: '计算器' } },
     {
       path: '/news-detail/:title',

@@ -63,7 +63,7 @@
     />
 
     <!-- Main Content -->
-    <main class="min-h-[calc(100vh-6rem)]">
+    <main class="relative z-10 min-h-[calc(100vh-5rem)]">
       <slot></slot>
     </main>
 
@@ -83,6 +83,7 @@ const navigationItems = [
   { name: '新闻', path: '/news' },
   { name: '数据库', path: '/database' },
   { name: '计算器', path: '/calculator' },
+  { name: '知识库问答', path: '/rag' },
   //{ name: '联系', path: '/contact' }
 ]
 
