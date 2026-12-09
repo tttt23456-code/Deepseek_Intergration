@@ -4,6 +4,11 @@ from dotenv import load_dotenv
 from pathlib import Path
 load_dotenv()
 
+import json
+from pathlib import Path
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
 import warnings
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
@@ -191,6 +196,95 @@ def main():
     print("=" * 50)
     print(final_answer)
     print("=" * 50)
+
+# 记录已入库文件指纹的清单路径（放在纯英文向量库目录内，避开 OneDrive 锁）
+MANIFEST_PATH = Path(ZHIPU_DB_DIR) / "indexed_files.json"
+# 你的 PDF 存放目录（如果文件上方已有同类变量，可直接复用）
+PDF_SOURCE_DIR = Path(r"C:\Users\ttwqsup\OneDrive\AI_Knowledge")
+
+
+def _load_manifest() -> dict:
+    if MANIFEST_PATH.exists():
+        try:
+            return json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
+
+
+def _save_manifest(manifest: dict) -> None:
+    MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
+    MANIFEST_PATH.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+
+def sync_knowledge_base() -> dict:
+    """
+    增量同步本地 PDF 目录到 ChromaDB：
+    - 未变动的文件：直接跳过（0 Token 消耗）
+    - 新增或修改的文件：切块并追加写入向量库
+    """
+    if not PDF_SOURCE_DIR.exists():
+        return {"status": "error", "message": f"目录不存在: {PDF_SOURCE_DIR}"}
+
+    db = get_vectorstore()
+    manifest = _load_manifest()
+
+    pdf_files = list(PDF_SOURCE_DIR.rglob("*.pdf"))
+    added_files = []
+    skipped_count = 0
+    total_new_chunks = 0
+
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=500,
+        chunk_overlap=100,
+    )
+
+    for pdf_path in pdf_files:
+        file_key = str(pdf_path.resolve())
+        stat = pdf_path.stat()
+        fingerprint = {"size": stat.st_size, "mtime": stat.st_mtime}
+
+        # 1. 指纹完全一致 -> 跳过
+        if manifest.get(file_key) == fingerprint:
+            skipped_count += 1
+            continue
+
+        # 2. 如果是已入库但被修改过的文件，先清理旧切片防重复
+        if file_key in manifest:
+            try:
+                db._collection.delete(where={"source": file_key})
+            except Exception as e:
+                print(f"⚠️ 清理旧切片失败 ({pdf_path.name}): {e}")
+
+        # 3. 读取、切块并追加写入向量库
+        try:
+            print(f"📄 增量入库: {pdf_path.name}")
+            loader = PyPDFLoader(file_key)
+            docs = loader.load()
+            chunks = splitter.split_documents(docs)
+
+            if chunks:
+                db.add_documents(chunks)
+                total_new_chunks += len(chunks)
+
+            manifest[file_key] = fingerprint
+            added_files.append(pdf_path.name)
+        except Exception as e:
+            print(f"❌ 处理文件失败 ({pdf_path.name}): {e}")
+
+    _save_manifest(manifest)
+
+    return {
+        "status": "success",
+        "added_files": added_files,
+        "added_count": len(added_files),
+        "skipped_count": skipped_count,
+        "added_chunks": total_new_chunks,
+    }
+
 
 
 if __name__ == "__main__":

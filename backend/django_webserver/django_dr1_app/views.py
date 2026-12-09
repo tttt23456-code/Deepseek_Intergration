@@ -35,6 +35,7 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.chrome.service import Service
 from django_dr1_app.clean_news_page import MainContent
 from webdriver_manager.chrome import ChromeDriverManager
+from .knowledge_loader import query_rag, sync_knowledge_base
 
 #from webdriver_manager.firefox import GeckoDriverManager
 from bs4 import BeautifulSoup
@@ -73,7 +74,16 @@ def rag_ask_view(request):
         return JsonResponse({"error": "请求体必须是合法的 JSON"}, status=400)
     except Exception as e:
         return JsonResponse({"error": f"RAG 服务异常: {str(e)}"}, status=500)
-
+    
+@csrf_exempt
+@require_POST
+def rag_sync_view(request):
+    try:
+        result = sync_knowledge_base()
+        json_dumps_params={"ensure_ascii": False}
+        return JsonResponse(result, status=200)
+    except Exception as e:
+        return JsonResponse({"error": f"增量同步失败: {str(e)}"}, status=500)
 # Create your views here.
 
 try:
@@ -1310,3 +1320,4 @@ def add_news_entry(request):
         "message": "success",
         "data": "news items added to database"
     }, status=status.HTTP_200_OK)
+

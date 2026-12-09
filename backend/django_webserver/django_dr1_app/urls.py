@@ -40,4 +40,5 @@ urlpatterns = [
     path("add_news_entry", views.add_news_entry, name="add_news_entry"),
     path("get_finance_graph_data", views.get_finance_graph_data, name="get_finance_graph_data"),
     path("rag/ask/", views.rag_ask_view, name="rag_ask"),
+    path("rag/sync/", views.rag_sync_view, name="rag_sync"),
 ]

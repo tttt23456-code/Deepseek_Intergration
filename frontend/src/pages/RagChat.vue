@@ -21,6 +21,14 @@
               <option :value="8">8</option>
             </select>
           </label>
+          <!-- 同步本地目录按钮 -->
+          <button
+            @click="syncKnowledgeBase"
+            :disabled="syncing"
+            class="px-3 py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 disabled:opacity-50 border border-emerald-200 rounded-lg text-xs font-medium transition"
+          >
+            {{ syncing ? '同步中...' : '同步本地目录' }}
+          </button>
           <button
             @click="messages = []"
             class="text-gray-500 hover:text-red-500 transition"
@@ -123,6 +131,34 @@
   const question = ref('')
   const topK = ref(3)
   const loading = ref(false)
+  const syncing = ref(false)
+  
+  const syncKnowledgeBase = async () => {
+  if (syncing.value) return
+  syncing.value = true
+  try {
+    const res = await fetch('/api/rag/sync/', { method: 'POST' })
+    const data = await res.json()
+    if (!res.ok) throw new Error(data.error || `同步失败 (${res.status})`)
+
+    const tip = data.added_count > 0
+      ? `同步完成：新增 ${data.added_count} 份文档（${data.added_chunks} 个切片），跳过 ${data.skipped_count} 份未变动文档。`
+      : `知识库已是最新状态（跳过 ${data.skipped_count} 份未变动文档，0 Token 消耗）。`
+
+    messages.value.push({ role: 'assistant', content: tip })
+    await scrollToBottom()
+  } catch (err) {
+    messages.value.push({
+      role: 'assistant',
+      content: `同步出错：${err.message}`,
+      isError: true
+    })
+    await scrollToBottom()
+  } finally {
+    syncing.value = false
+  }
+}
+
   const messages = ref([])
   const chatContainer = ref(null)
   
