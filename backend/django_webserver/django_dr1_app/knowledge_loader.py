@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from pathlib import Path
 load_dotenv()
-
+from openai import OpenAI
 import json
 from pathlib import Path
 from langchain_community.document_loaders import PyPDFLoader
@@ -39,11 +39,11 @@ def get_vectorstore():
         )
     return _CACHED_DB
 
-def query_rag(question: str, k: int = 3) -> dict:
-    """供 Django 接口调用的标准 RAG 查询函数"""
+def query_rag(question: str, k: int = 3, history: list = None) -> dict:
+    """供 Django 接口调用的标准 RAG 查询函数（支持多轮上下文）"""
     db = get_vectorstore()
     docs = db.similarity_search(question, k=k)
-    
+
     # 整理参考来源，方便前端展示引用
     sources = [
         {
@@ -53,8 +53,64 @@ def query_rag(question: str, k: int = 3) -> dict:
         }
         for doc in docs
     ]
-    
-    answer = ask_knowledge_base(db=db, question=question, k=k)
+
+    # 拼接检索到的上下文文本
+    context = "\n\n".join(
+        f"[来源: {os.path.basename(doc.metadata.get('source', '未知文档'))} 第{doc.metadata.get('page', 0) + 1}页]\n{doc.page_content}"
+        for doc in docs
+    )
+
+    # 构造发送给 DeepSeek 的多轮消息列表
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "你是一个严谨的个人知识库助手。请优先基于提供的【参考资料】回答用户问题，"
+                "如果资料中未提及请如实说明，不要编造。请使用清晰的 Markdown 格式（如加粗、分点列表、表格）组织回答。"
+            ),
+        }
+    ]
+
+    # 拼接最近 6 条历史记录（3 轮对话）
+    if history:
+        for item in history[-6:]:
+            role = item.get("role")
+            content = item.get("content", "").strip()
+            if role in ("user", "assistant") and content:
+                messages.append({"role": role, "content": content})
+
+    # 追加当前轮次的参考资料与问题
+    messages.append(
+        {
+            "role": "user",
+            "content": f"【参考资料】\n{context}\n\n【当前问题】\n{question}",
+        }
+    )
+
+# 测试阶段设为 True（用免费 glm-4-flash），正式使用设为 False（切回 DeepSeek）
+    USE_FREE_LLM = True
+
+    if USE_FREE_LLM:
+        client = OpenAI(
+            api_key=os.getenv("ZHIPU_API_KEY"),
+            base_url="https://open.bigmodel.cn/api/paas/v4/",
+        )
+        model_name = "glm-4-flash"
+    else:
+        client = OpenAI(
+            api_key=os.getenv("DEEPSEEK_API_KEY"),
+            base_url="https://api.deepseek.com",
+        )
+        model_name = "deepseek-chat"
+
+    response = client.chat.completions.create(
+        model=model_name,
+        messages=messages,
+        temperature=0.3,
+    )
+
+    answer = response.choices[0].message.content
+
     return {
         "question": question,
         "answer": answer,

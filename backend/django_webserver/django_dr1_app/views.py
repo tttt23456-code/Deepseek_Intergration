@@ -63,11 +63,12 @@ def rag_ask_view(request):
         body = json.loads(request.body.decode("utf-8"))
         question = body.get("question", "").strip()
         k = int(body.get("k", 3))
+        history = body.get("history", [])  # 新增：接收历史对话
 
         if not question:
             return JsonResponse({"error": "question 参数不能为空"}, status=400)
 
-        result = query_rag(question=question, k=k)
+        result = query_rag(question=question, k=k, history=history)
         return JsonResponse(result, status=200, json_dumps_params={"ensure_ascii": False})
 
     except json.JSONDecodeError:
